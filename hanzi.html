@@ -78,7 +78,15 @@ body.panel-open #viewTip{right:calc(var(--panel-w) + 24px)}
 .modeCard.selected{border-color:#51cf66;background:#effff1;box-shadow:0 6px 0 #2b8a3e;transform:translateY(-2px)}
 .modeCard:active{transform:translateY(3px)}
 @media(max-width:640px){#modeGrid{grid-template-columns:1fr}.modeCard{min-height:0;padding:14px}.modeCard .emo{font-size:44px}.modeCard b{font-size:23px}}
-</style></head><body>
+</style><!-- tongqu379 加载提速: 末尾补丁脚本与人物模型脚本提前并行下载(低优先级,不抢首屏) -->
+<link rel="preload" as="script" href="tongqu377-npc.js">
+<link rel="preload" as="script" href="tongqu377-market.js">
+<link rel="preload" as="script" href="tongqu377-fix.js">
+<link rel="preload" as="script" href="tongqu378-map-move.js?v=3.7.8">
+<link rel="preload" as="script" href="meshy-model.js" fetchpriority="low">
+<link rel="preload" as="script" href="meshy-boy-model.js" fetchpriority="low">
+<script>/*tongqu379:空闲时注册缓存,不抢首屏*/setTimeout(function(){try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='127.0.0.1'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}},3000);</script>
+</head><body>
 <div id="tqLoading36" style="position:fixed;inset:0;z-index:99999;background:linear-gradient(180deg,#8fd8ff,#fff0f6);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-family:'PingFang SC','Microsoft YaHei',sans-serif;color:#47256d">
 <div style="font-size:44px">🏡</div>
 <div style="font-size:26px;font-weight:1000">童趣小镇 3.7.8</div>
@@ -25282,4 +25290,5 @@ window.TONGQU_MAP377 = {
 })();
 
 </script>
-<script src="tongqu378-map-move.js?v=3.7.8"></script></body></html>
+<script src="tongqu378-map-move.js?v=3.7.8"></script><script src="tongqu379-loading.js" defer></script>
+</body></html>
