@@ -81,7 +81,7 @@ body.panel-open #viewTip{right:calc(var(--panel-w) + 24px)}
 </style></head><body>
 <div id="tqLoading36" style="position:fixed;inset:0;z-index:99999;background:linear-gradient(180deg,#8fd8ff,#fff0f6);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-family:'PingFang SC','Microsoft YaHei',sans-serif;color:#47256d">
 <div style="font-size:44px">🏡</div>
-<div style="font-size:26px;font-weight:1000">童趣小镇 3.7.6</div>
+<div style="font-size:26px;font-weight:1000">童趣小镇 3.7.8</div>
 <div id="tqLoading36Msg" style="font-size:16px;font-weight:800">正在加载 3D 小朋友…</div>
 <div style="width:46px;height:46px;border:6px solid #fff;border-top-color:#ff8fab;border-radius:50%;animation:tqSpin36 1s linear infinite"></div>
 <style>@keyframes tqSpin36{to{transform:rotate(360deg)}}</style>
@@ -340,7 +340,7 @@ const TONGQU_AUDIO=(()=>{
   [392,330,392].forEach((f,i)=>tone(f,.22,'sine',i*.34,.045));
   alarmTimer=setTimeout(()=>{duckFactor=1;updateGains()},2700);
  }
- /* ===== 3.7.6 脚步声 + 场景环境音（全 WebAudio 合成，无外部素材） =====
+ /* ===== 3.7.8 脚步声 + 场景环境音（全 WebAudio 合成，无外部素材） =====
     环境音层 -> ambBus -> master(限幅)；朗读时 updateGains 把 ambBus 压到 18%；
     静音/停止声音/页面隐藏统一 stopAmbient。音量克制：底噪层增益 <=.06，事件峰值 <=.03。 */
  const AMB_SCENES={town:1,park:1,zoo:1,street:1,market:1,school:1,beach:1,farm:1,amusement:1,indoor:1,night:1,sports:1};
@@ -1211,7 +1211,7 @@ let mode='town',current=null,stage='',dialogIdx=0,teachIdx=0,taskList=[],taskIdx
 const keys={},joyVec={x:0,y:0};
 addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(e.key.toLowerCase()))e.preventDefault()});
 addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
-const joy=document.createElement('div'),knob=document.createElement('div');/*3.7.6旧摇杆DOM已删,桩防引用报错;现行摇杆tqJoy375*/let joyPointer=null;
+const joy=document.createElement('div'),knob=document.createElement('div');/*3.7.8旧摇杆DOM已删,桩防引用报错;现行摇杆tqJoy375*/let joyPointer=null;
 function setJoy(e){const r=joy.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let dx=e.clientX-cx,dy=e.clientY-cy;const len=Math.hypot(dx,dy),max=r.width*.36;if(len>max){dx*=max/len;dy*=max/len}joyVec.x=dx/max;joyVec.y=dy/max;knob.style.transform=`translate(${dx}px,${dy}px)`;if(len>8)moveTarget=null}
 joy.addEventListener('pointerdown',e=>{if(mode!=='town')return;joyPointer=e.pointerId;joy.setPointerCapture(e.pointerId);setJoy(e)});
 joy.addEventListener('pointermove',e=>{if(e.pointerId===joyPointer)setJoy(e)});
@@ -1287,7 +1287,7 @@ function taskInstruction(h,w){return {
  panda:['Invite the '+w.en+'!','邀请'+w.zh+'朋友进门。'],
  dog:w.en==='chair'||w.en==='table'?['Find the '+w.en+'!','帮小狗找到'+w.zh+'。']:['Say: '+w.en+'!','做有礼貌的小客人，说“'+w.zh+'”。']
 }[h.id]}
-function startTasks(){/*3.7.6 教学后直接小测验，旧任务阶段已删除，此入口仅兼容旧调用*/if(current)startQuiz()}
+function startTasks(){/*3.7.8 教学后直接小测验，旧任务阶段已删除，此入口仅兼容旧调用*/if(current)startQuiz()}
 function renderCards(options,onPick){const box=$('cards');box.innerHTML='';$('dropHint').classList.remove('hidden');
  options.forEach(w=>{const b=document.createElement('button');b.className='card';b.dataset.en=w.en;b.innerHTML=`<div class="emo">${w.emoji}</div><div class="word">${esc(w.en)}</div><div class="mean">${esc(w.zh)}</div>`;
   let start=null,dragged=false,clone=null;
@@ -1418,7 +1418,7 @@ const funCss=document.createElement('style');funCss.textContent=
 '#funGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin:12px 0}'+
 '@media(max-width:640px){.funbtn{width:50px;height:50px;font-size:23px}#funbar{top:98px}}';
 document.head.appendChild(funCss);
-const funbar=document.createElement('div');/*3.7.6旧左侧funbar已删,不挂DOM*/
+const funbar=document.createElement('div');/*3.7.8旧左侧funbar已删,不挂DOM*/
 const FUN=[['👗','换装',openWardrobe],['👸','公主',openPrincess],['🚂','火车',openTrain],['🎉','派对',openParty],['🔍','捉迷藏',openHide],['🌦️','天气',openWeather]];
 FUN.forEach(f=>{const b=document.createElement('button');b.className='funbtn';b.innerHTML=f[0]+'<span>'+f[1]+'</span>';b.title=f[1];b.onclick=()=>{SFX.pop();if(mode==='indoor')exitHouse();f[2]()};funbar.appendChild(b)});
 const _showMap=showMap;
@@ -3841,7 +3841,7 @@ function addAcc(g,f){
  if(f.acc==='ponytail'){const p=sph(.24,0x3b1d5a,.48,1.28,-.28,g,.7,1.7,.7);p.rotation.z=-.35;sph(.11,0xb197fc,.34,1.52,-.08,g);box(.34,.42,.07,0xffffff,-.42,.55,.48,g)}
  if(f.acc==='bow'){const skirt=cone(.58,.48,0xffd43b,0,.34,0,g,36);skirt.rotation.x=Math.PI;[-1,1].forEach(s=>sph(.1,0xff922b,.42*s,.18,.42,g))}
 }
-const friendObjs=[];/*3.7.6旧蛋形伙伴生成已删,六小伙伴走tongqu35-friends建模形象*/
+const friendObjs=[];/*3.7.8旧蛋形伙伴生成已删,六小伙伴走tongqu35-friends建模形象*/
 function currentWord(){
  try{
   if(stage==='teach'&&current)return current.words[teachIdx];
@@ -5417,7 +5417,7 @@ function updateNearButtons(){
 }
 nearWorkBtn.onclick=()=>{if(nearJob)openWorkplace(nearJob.id,{intent:state.current===nearJob.id?'work':'visit'})};
 setInterval(updateNearButtons,450);
-/* 3.7.6 旧玩法已删:迎客/教学后直接小测验 */
+/* 3.7.8 旧玩法已删:迎客/教学后直接小测验 */
 
 /* ---------- 地图：正在招聘 / 我的工作筛选 ---------- */
 let mapFilter='all';
@@ -5517,7 +5517,7 @@ function itemProp(icon,color,scale=1){
 }
 function reg(id,group,label,vocab,walk){
  group.userData.workId=id;group.traverse(o=>o.userData.workId=id);
- /*3.7.6 黄圈已删*/
+ /*3.7.8 黄圈已删*/
  const item={id,group,label:label||id,vocab:vocab||null,walk:walk||[group.position.x,group.position.z+1.35]};
  S.interactables.push(item);S.refs[id]=group;return item;
 }
@@ -6100,7 +6100,7 @@ function buildBusinessScene(mode){
  baseScene({sign:mode==='center'?'🏢 工商登记大厅 · 个体工商户网上办理专窗':(b.registered?b.icon+' '+b.name+' · '+dir.zh:'🏪 我的小店'),wall:mode==='center'?0xfff3d6:0xfff0f6,floor:0xf5e6cc});
  addHero(0xec4899,0xf59e0b);
  if(mode==='center'){
-  /* 3.7.6 工商登记大厅(参考工商登记大厅照片): 长柜台窗口+工作人员+玩家椅子+墙上各店照片墙,不摆摊位物品 */
+  /* 3.7.8 工商登记大厅(参考工商登记大厅照片): 长柜台窗口+工作人员+玩家椅子+墙上各店照片墙,不摆摊位物品 */
   const led=label3('42 个体网上登记受理窗口    43 个体工商户网上办理自助区',1.15,'rgba(10,20,16,.96)','#39ff88');
   led.position.set(0,5.6,-7.0);S.scene.add(led);
   const hallSign=label3('个体工商户网上办理专窗',1.05);hallSign.position.set(0,4.55,-7.0);S.scene.add(hallSign);
@@ -11442,7 +11442,7 @@ function buildPreview(){
 /* 3.6 装扮预览：只显示 3D 建模最终形象（男孩/女孩 Meshy 模型+帽子/身形），
    删除旧程序化人物预览。模型数据由好友/人物系统预加载，缺失时稍后重试。 */
 function buildMeshyPreview36(){
- /* 3.7.6 预览=当前所选五主角之一,不再用旧Meshy形象 */
+ /* 3.7.8 预览=当前所选五主角之一,不再用旧Meshy形象 */
  const charKey=(function(){try{var c=localStorage.getItem('tongqu-hero-char');return ['girl1','girl2','boy1','boy2','hunyuanboy'].includes(c)?c:'girl1'}catch(e){return 'girl1'}})();
  const b64=window['TONGQU_CHAR_'+charKey.toUpperCase()+'_GLB_B64'];
  if(!b64){var sc=document.createElement('script');sc.src='char-'+charKey+'-model.js';document.head.appendChild(sc);return null}
@@ -12159,8 +12159,8 @@ window.TONGQU_INTERIOR={enhance:enhanceRoom,categoryOf,declutter:declutterLabels
 /* 童趣小镇 3.0：统一舞台视口 / 顶部滚动 / HTML 乱码修复 / 版本标识 */
 (function(){
 'use strict';
-window.TONGQU_VERSION='3.7.6';
-try{document.title=document.title.replace(/2\.[89]|3\.0/g,'3.1');if(!/3\.7\.2/.test(document.title))if(!document.title.includes('3.7.6'))document.title+=' · 3.7.6';}catch(e){}
+window.TONGQU_VERSION='3.7.8';
+try{document.title=document.title.replace(/2\.[89]|3\.0/g,'3.1');if(!/3\.7\.2/.test(document.title))if(!document.title.includes('3.7.8'))document.title+=' · 3.7.8';}catch(e){}
 const css=document.createElement('style');css.id='tongqu30StageCss';css.textContent=`
 :root{--tq-stage-panel:min(360px,47vw)}
 @media(orientation:portrait){:root{--tq-stage-panel:min(400px,54vw)}}
@@ -12214,7 +12214,7 @@ const mo=new MutationObserver(()=>{clearTimeout(repairTimer);repairTimer=setTime
 function decorateStages(){
  const top=document.getElementById('top');
  if(top&&!document.getElementById('tongquVersion30')){
-  const badge=document.createElement('span');badge.id='tongquVersion30';badge.className='pill';badge.textContent='🏡 3.7.6 版';badge.title='童趣小镇 3.0：镜头、乱码、股市、校园、门票已更新';
+  const badge=document.createElement('span');badge.id='tongquVersion30';badge.className='pill';badge.textContent='🏡 3.7.8 版';badge.title='童趣小镇 3.0：镜头、乱码、股市、校园、门票已更新';
   top.insertBefore(badge,top.children[1]||null);
  }
  ['amCanvas','hsCanvas','fmCanvas','wkCanvas','aqCanvas','tqStockCanvas','tqCampusCanvas'].forEach(id=>{
@@ -12223,7 +12223,7 @@ function decorateStages(){
   const wrap=canvas.parentElement;if(!wrap)return;
   const head=[...wrap.children].find(el=>el!==canvas&&el.querySelector&&el.querySelector('button')&&el.getBoundingClientRect().height<=90&&el.style.position==='absolute'&&el.style.top==='0px');
   if(head){head.classList.add('tq-stage-head');
-   if(!head.querySelector('.tq-version-chip')){const chip=document.createElement('span');chip.className='tq-version-chip';chip.textContent='3.7.6';chip.style.cssText='background:#fff;color:#7048e8;border-radius:999px;padding:4px 9px;font-weight:1000';head.appendChild(chip)}
+   if(!head.querySelector('.tq-version-chip')){const chip=document.createElement('span');chip.className='tq-version-chip';chip.textContent='3.7.8';chip.style.cssText='background:#fff;color:#7048e8;border-radius:999px;padding:4px 9px;font-weight:1000';head.appendChild(chip)}
   }
   [...wrap.children].forEach(el=>{
    if(/Panel$/.test(el.id||''))el.classList.add('tq-stage-panel');
@@ -12516,7 +12516,7 @@ function makeStage(id,title,color){
  wrap.style.cssText='position:fixed;inset:0;z-index:10003;display:none;background:#aee7ff;font-family:"PingFang SC","Microsoft YaHei",sans-serif';
  wrap.innerHTML='<div class="tq-stage-head" style="position:absolute;top:0;left:0;right:0;height:56px;background:'+color+';color:#fff;display:flex;align-items:center;gap:8px;padding:6px 10px;z-index:5">'+
   '<button id="'+id+'Back" style="font-size:17px;font-weight:900;border:0;border-radius:999px;padding:8px 14px;background:#fff;color:#47256d;cursor:pointer">⬅ 回小镇</button>'+
-  '<b id="'+id+'Title" style="font-size:22px">'+esc(title)+'</b><span class="tq-version-chip" style="background:#fff;color:#7048e8;border-radius:999px;padding:4px 9px;font-weight:1000">3.7.6</span>'+
+  '<b id="'+id+'Title" style="font-size:22px">'+esc(title)+'</b><span class="tq-version-chip" style="background:#fff;color:#7048e8;border-radius:999px;padding:4px 9px;font-weight:1000">3.7.8</span>'+
   '<span id="'+id+'Wallet" style="background:#ffd93d;color:#7c4a00;border-radius:999px;padding:5px 12px;font-weight:900"></span>'+
   '<span id="'+id+'Clock" style="background:rgba(255,255,255,.2);border-radius:999px;padding:5px 12px;font-weight:900"></span></div>'+
   '<canvas id="'+id+'Canvas" class="tq-stage-canvas" style="position:absolute;left:0;top:56px;width:calc(100% - min(360px,47vw) - 20px);height:calc(100% - 56px);display:block;touch-action:none"></canvas>'+
@@ -13492,7 +13492,7 @@ const wrap=document.createElement('div');wrap.id='tqAmusement30Wrap';
 wrap.style.cssText='position:fixed;inset:0;z-index:10004;display:none;background:#aee7ff;font-family:"PingFang SC","Microsoft YaHei",sans-serif';
 wrap.innerHTML='<div class="tq-stage-head" style="position:absolute;top:0;left:0;right:0;height:56px;background:rgba(147,51,234,.94);color:#fff;display:flex;align-items:center;gap:8px;padding:6px 10px;z-index:6">'
 +'<button id="tqAm30Back" style="font-size:17px;font-weight:900;border:0;border-radius:999px;padding:8px 14px;background:#fff;color:#593b8f;cursor:pointer">⬅ 回小镇</button>'
-+'<b style="font-size:22px">🎡 童趣大游乐园</b><span class="tq-version-chip" style="background:#fff;color:#7048e8;border-radius:999px;padding:4px 9px;font-weight:1000">3.7.6</span>'
++'<b style="font-size:22px">🎡 童趣大游乐园</b><span class="tq-version-chip" style="background:#fff;color:#7048e8;border-radius:999px;padding:4px 9px;font-weight:1000">3.7.8</span>'
 +'<span id="tqAm30Wallet" style="background:#ffd93d;color:#7c4a00;border-radius:999px;padding:5px 12px;font-weight:900"></span>'
 +'<span style="background:rgba(255,255,255,.2);border-radius:999px;padding:5px 12px;font-weight:900">🎟️ 门票10乐币 · 20种设施</span></div>'
 +'<canvas id="tqAm30Canvas" class="tq-stage-canvas" style="position:absolute;left:0;top:56px;width:calc(100% - min(360px,47vw) - 20px);height:calc(100% - 56px);display:block;touch-action:none"></canvas>'
@@ -14350,7 +14350,7 @@ function startTokenWrite(seg,totalMs){
  const toks=tokenize35(seg.text);state.tokenCount=toks.length;
  const bigText=clean(seg.text).replace(/^[^\p{L}\p{N}]+/u,'');
  state.writeChar=LANG==='zh'?(bigText.match(/[\u4e00-\u9fff]/)||[''])[0]:bigText;
- const strokeData=state.boardChar?null:(window.TONGQU_STROKE_DATA34&&state.writeChar?TONGQU_STROKE_DATA34[state.writeChar]:null); /* 3.7.6 汉字逐笔由白板田字格循环负责，指读不抢 writeIdx */
+ const strokeData=state.boardChar?null:(window.TONGQU_STROKE_DATA34&&state.writeChar?TONGQU_STROKE_DATA34[state.writeChar]:null); /* 3.7.8 汉字逐笔由白板田字格循环负责，指读不抢 writeIdx */
  const writeUnits=strokeData?strokeData.strokes.length:Math.max(1,[...state.writeChar].length);
  const started=performance.now(),dur=Math.max(1200,totalMs||2200);
  const step=()=>{
@@ -14387,7 +14387,7 @@ function drawTokens35(text,x,y,maxW,font,align,dark){
  ctx.textAlign='left';
 }
 
-/* ---- 3.7.6 汉字笔顺上白板：白板右侧田字格逐笔循环写当前字（删左下小窗） ----
+/* ---- 3.7.8 汉字笔顺上白板：白板右侧田字格逐笔循环写当前字（删左下小窗） ----
    切字时先停旧动画/清旧字，再从第一笔重播；旧字不残留不闪。
    根因修复：旧左下小窗在新字无笔画数据时只隐藏面板却不清旧定时器，
    旧字被定时器反复重绘与轮询隐藏打架而闪烁（如 踢->出）。 */
@@ -14575,7 +14575,7 @@ function draw(data){
   const isBig=s.kind==='big';
   const font=isBig?'1000 150px "PingFang SC","Microsoft YaHei",sans-serif'
                   :'800 '+(s.kind==='small'?40:50)+'px "PingFang SC","Microsoft YaHei",sans-serif';
-  const lines=wrapText(s.text,state.boardChar?W-520:W-150,font).slice(0,isBig?1:3); /* 3.7.6 右侧田字格预留，题目不被笔顺遮挡 */
+  const lines=wrapText(s.text,state.boardChar?W-520:W-150,font).slice(0,isBig?1:3); /* 3.7.8 右侧田字格预留，题目不被笔顺遮挡 */
   const lh=isBig?168:(s.kind==='small'?54:66);
   const rh=lines.length*lh+18;
   if(y+rh>textBottom&&!isBig)return;
@@ -14598,7 +14598,7 @@ function draw(data){
   segRects.push({idx,x:38,y:y-6,w:state.boardChar?W-446:W-76,h:rh});
   y+=rh+10;
  });
- if(state.boardChar)drawBoardStroke(textBottom,dark); /* 3.7.6 笔顺在白板上，选项区在其下方不遮挡 */
+ if(state.boardChar)drawBoardStroke(textBottom,dark); /* 3.7.8 笔顺在白板上，选项区在其下方不遮挡 */
  /* 选项区：只有答案选项，绝不放功能按钮 */
  if(optSegs.length){
   const cols=optSegs.length<=2?optSegs.length:3;
@@ -14887,7 +14887,7 @@ window.TONGQU_WHITEBOARD={version:'3.5',
  read:()=>readSequence(0),stop:()=>stopReading(true),
  strokeState:()=>({char:state.boardChar,idx:state.boardIdx,prog:state.boardProg,total:state.boardChar?boardStrokeTotal():0,names:state.boardNames,pinyin:state.boardPinyin,visible:!!state.boardChar,onBoard:true,drawnChar:state.boardDrawnChar}),
  point:i=>setActive(i,true),update};
-window.TONGQU_STROKE361={state:()=>window.TONGQU_WHITEBOARD.strokeState()}; /* 3.7.6 左下笔顺小窗已删，状态改报白板田字格 */
+window.TONGQU_STROKE361={state:()=>window.TONGQU_WHITEBOARD.strokeState()}; /* 3.7.8 左下笔顺小窗已删，状态改报白板田字格 */
 })();
 
 </script>
@@ -14931,7 +14931,7 @@ const topBar=document.createElement('div');topBar.id='tqTopBar';
 topBar.innerHTML='<button class="pill" id="tqTopBack">⬅ 回小镇</button>'
 +'<span class="pill" id="tqTopPlace">🏡 童趣小镇</span>'
 +'<span class="pill" id="tqTopCoins">🪙 乐币 0 · ⭐ 超级乐币 0</span>'
-+'<span class="pill">3.7.6版</span>';
++'<span class="pill">3.7.8版</span>';
 document.body.appendChild(topBar);
 const rail=document.createElement('div');rail.id='tqRail';
 rail.innerHTML=[['🔊','声音','sound'],['🎵','音乐','music'],['🗺️','地图','map'],['🧒','我的','mine'],['•••','更多','more']]
@@ -15182,7 +15182,7 @@ function buildModel(buf){
   geo.setAttribute('normal',new THREE.BufferAttribute(new Float32Array(n.data),3))}
  if(attrs.TEXCOORD_0!==undefined){const uv=accessorData(g,bin,attrs.TEXCOORD_0);
   geo.setAttribute('uv',new THREE.BufferAttribute(new Float32Array(uv.data),2))}
- if(attrs.COLOR_0!==undefined){const c=accessorData(g,bin,attrs.COLOR_0);  const arr=new Float32Array(c.count*3);  for(let i=0;i<c.count;i++)for(let j=0;j<3;j++){let v=c.data[i*c.itemSize+j];   if(c.data instanceof Uint8Array)v/=255;else if(c.data instanceof Uint16Array)v/=65535;arr[i*3+j]=v}  for(let i=0;i<c.count*3;i++)arr[i]=Math.pow(arr[i],1/2.2); /*3.7.6 顶点色双重gamma(sRGB^4.84)开方还原线性，肤色与黄卫衣恢复原色*/  geo.setAttribute('color',new THREE.BufferAttribute(arr,3))}
+ if(attrs.COLOR_0!==undefined){const c=accessorData(g,bin,attrs.COLOR_0);  const arr=new Float32Array(c.count*3);  for(let i=0;i<c.count;i++)for(let j=0;j<3;j++){let v=c.data[i*c.itemSize+j];   if(c.data instanceof Uint8Array)v/=255;else if(c.data instanceof Uint16Array)v/=65535;arr[i*3+j]=v}  for(let i=0;i<c.count*3;i++)arr[i]=Math.pow(arr[i],1/2.2); /*3.7.8 顶点色双重gamma(sRGB^4.84)开方还原线性，肤色与黄卫衣恢复原色*/  geo.setAttribute('color',new THREE.BufferAttribute(arr,3))}
  const joints=accessorData(g,bin,attrs.JOINTS_0),weights=accessorData(g,bin,attrs.WEIGHTS_0);
  geo.setAttribute('skinIndex',new THREE.BufferAttribute(new Uint16Array(joints.data),4));
  geo.setAttribute('skinWeight',new THREE.BufferAttribute(new Float32Array(weights.data),4));
@@ -15258,13 +15258,13 @@ function applyOutfit(){
  const cfg=outfitCfg();
  const hScale=cfg.height==='tall'?1.12:cfg.height==='small'?.88:1;
  const wScale=cfg.bodyType==='round'?1.14:cfg.bodyType==='slim'?.86:cfg.bodyType==='strong'?1.07:1;
- const base=charBase37(); /*3.7.6 每主角缩放基数:混元小男孩模型高1.5用.98,其余高约1.9用.74*/
+ const base=charBase37(); /*3.7.8 每主角缩放基数:混元小男孩模型高1.5用.98,其余高约1.9用.74*/
  model.scale.set(base*wScale,base*hScale*1.02,base*wScale);
  /* 职业帽/配饰叠加（整身贴图不逐件换装） */
- if(hatGroup){hatGroup.scale.setScalar((CHAR_HEIGHT37[state.modelChar||state.char]||1.9)/1.9); /*3.7.6 帽子按模型高缩放,混元小男孩不浮空*/
+ if(hatGroup){hatGroup.scale.setScalar((CHAR_HEIGHT37[state.modelChar||state.char]||1.9)/1.9); /*3.7.8 帽子按模型高缩放,混元小男孩不浮空*/
   while(hatGroup.children.length)hatGroup.remove(hatGroup.children[0]);
   let hat=cfg.hat||'none';const color=cfg.hatColor||0xff5d8f;
-  if(isBoy37(state.char)&&(hat==='bow'||hat==='flower'||hat==='headband'))hat='none'; /*3.7.6 男孩不戴粉蝴蝶结类配饰(默认/旧存档都不带),女孩保留*/
+  if(isBoy37(state.char)&&(hat==='bow'||hat==='flower'||hat==='headband'))hat='none'; /*3.7.8 男孩不戴粉蝴蝶结类配饰(默认/旧存档都不带),女孩保留*/
   const M=c=>new THREE.MeshStandardMaterial({color:c,roughness:.7});
   if(hat==='cap'||hat==='chef'||hat==='police'||hat==='fire'||hat==='nurse'){
    const cap=new THREE.Mesh(new THREE.SphereGeometry(.30,20,12,0,Math.PI*2,0,Math.PI/2),
@@ -15328,7 +15328,7 @@ function attachTo(heroObj,name){
 function setAction(name){
  if(state.action===name)return;
  const walk=actions.walking,run=actions.running,idle=actions.idle,jump=actions.jump;
- if(name==='jump'&&!jump)name='idle'; /*3.7.6 无Jump动画的主角安全回退idle*/
+ if(name==='jump'&&!jump)name='idle'; /*3.7.8 无Jump动画的主角安全回退idle*/
  state.action=name;
  if(idle){idle.setEffectiveWeight(name==='idle'?1:0);idle.paused=name!=='idle'}
  if(walk){walk.setEffectiveWeight(name==='walk'?1:0);walk.paused=name!=='walk'}
@@ -15356,8 +15356,10 @@ function tick(now){
   if(pres&&pres.action==='crouch')act='crouch';
   else if(pres&&pres.action==='jump')act='jump';
  }catch(e){}
- if(act==='idle')act=speed>3.4?'run':speed>.35?'walk':'idle';
- setAction(act==='crouch'?'idle':act); /*3.7.6 jump播Jump动画,无则setAction内回退idle*/
+ if(act==='idle')act=(speed>9.5||(window.__TQ_RUN__&&speed>.35))?'run':speed>.35?'walk':'idle';
+ setAction(act==='crouch'?'idle':act); /*3.7.8 jump播Jump动画,无则setAction内回退idle*/
+  try{if(actions.walking)actions.walking.timeScale=Math.max(.75,Math.min(1.6,speed/4.8));
+      if(actions.running)actions.running.timeScale=Math.max(.8,Math.min(1.45,speed/9.5))}catch(e){}
  state.action=act;
  breathT+=dt;
  if(model){
@@ -15369,7 +15371,7 @@ function tick(now){
  if(mixer)mixer.update(dt);
 }
 let loadTries=0;
-function boyMissing(){state.boyReady=false;state.gender='girl';state.char='girl1';try{localStorage.setItem('tongqu-hero-char','girl1')}catch(e){} /*3.7.6 男孩模型文件缺失时回退女孩1,避免反复重试加载不存在的文件*/
+function boyMissing(){state.boyReady=false;state.gender='girl';state.char='girl1';try{localStorage.setItem('tongqu-hero-char','girl1')}catch(e){} /*3.7.8 男孩模型文件缺失时回退女孩1,避免反复重试加载不存在的文件*/
  try{localStorage.setItem('tongqu-hero-gender','girl')}catch(e){}
  statusChip('👦 小男孩模型还在准备，先用小女孩',true);syncChoice();
  if(!state.loaded)load();}
@@ -15381,7 +15383,7 @@ function preloadChars37(){
   const s=document.createElement('script');s.src='char-'+k+'-model.js';s.async=true;
   s.onload=s.onerror=()=>setTimeout(next,1500);
   document.head.appendChild(s);};
- setTimeout(next,6000); /* 3.7.6 首次加载后空闲预加载其余四人，切换不再等下载 */
+ setTimeout(next,6000); /* 3.7.8 首次加载后空闲预加载其余四人，切换不再等下载 */
 }
 function setChar(c){if(!CHAR_KEYS37.includes(c))c='girl1';
  if(c===state.char&&state.loaded&&!state.loading)return;
@@ -15389,7 +15391,7 @@ function setChar(c){if(!CHAR_KEYS37.includes(c))c='girl1';
  try{localStorage.setItem('tongqu-hero-char',c);localStorage.setItem('tongqu-hero-gender',state.gender)}catch(e){}
  syncChoice();loadTries=0;
  if(model&&state.modelChar===c){loadSeq37++;state.loading=false;statusChip('',false)}
- else load(true); /* 3.7.6 旧模型保留到新模型就绪，切换期间主角不消失 */
+ else load(true); /* 3.7.8 旧模型保留到新模型就绪，切换期间主角不消失 */
  document.querySelectorAll('.tqGenderBtn').forEach(b=>b.textContent='⭐ 主角：'+CHARS37[state.char]+'（点换下一个）');}
 function setGender(g){setChar(g==='boy'?'boy1':'girl1')}
 function statusChip(text,retry){
@@ -15562,7 +15564,7 @@ function buildModel(buf){
  return group;
 }
 function disposeModel(group){
- group.traverse(o=>{if(o.geometry)o.geometry.dispose();
+ group.traverse(o=>{/*3.7.8 不dispose共享几何,防共用网格消失闪烁*/;
   if(o.material){if(o.material.map)o.material.map.dispose();o.material.dispose()}});
  if(group.parent)group.parent.remove(group);
 }
@@ -15925,7 +15927,7 @@ async function fetchAsset(kind,file){
 }
 function clearRoom(){
  const A=window.TONGQU_ASSETS31;
- if(model){model.traverse(o=>{if(o.geometry)o.geometry.dispose();
+ if(model){model.traverse(o=>{/*3.7.8 不dispose共享几何,防共用网格消失闪烁*/;
   if(o.material){if(o.material.map)o.material.map.dispose();o.material.dispose()}});
   if(model.parent)model.parent.remove(model);model=null}
  itemObjs.forEach(o=>{o.traverse(m=>{if(m.geometry)m.geometry.dispose();
@@ -16064,7 +16066,7 @@ window.TONGQU_INTERIOR31={version:'3.5',state:()=>({...state,itemsNow:itemObjs.l
 
 
 
-<script>window.TONGQU_VERSION='3.7.6';document.title=document.title.replace(/2\.[89]|3\.0/g,'3.1');if(!/3\.7\.2/.test(document.title))if(!document.title.includes('3.7.6'))document.title+=' · 3.7.6';</script>
+<script>window.TONGQU_VERSION='3.7.8';document.title=document.title.replace(/2\.[89]|3\.0/g,'3.1');if(!/3\.7\.2/.test(document.title))if(!document.title.includes('3.7.8'))document.title+=' · 3.7.8';</script>
 <script id="tongqu33-view">
 /* 童趣小镇 3.5 视角与互动：第一视角真人身体/脖子角度限制：第一/第三/环绕、拖动旋转缩放、互动特写、码头布景 */
 (function(){
@@ -16206,7 +16208,7 @@ function pick(e){
   if(ring&&ring.parent)ring.parent.remove(ring);ring=null;
   V.focus=new THREE.Vector3(p.x,Math.max(.8,p.y),p.z);V.focusUntil=Date.now()+3500;
   nearLabel=label;
-  if(nearLabel==='红球'){chip.textContent='✋ 拿起软球';chip.style.display='block'}else chip.style.display='none';/*3.7.6删NPC/建筑互动按钮，只留小物品动作*/
+  if(nearLabel==='红球'){chip.textContent='✋ 拿起软球';chip.style.display='block'}else chip.style.display='none';/*3.7.8删NPC/建筑互动按钮，只留小物品动作*/
   if(nearLabel==='红球')say('👉 软球：点「拿起软球」就能拿起来');
   sparks(e.clientX,e.clientY);
   try{if(window.SFX)SFX.pop()}catch(_){}
@@ -16497,7 +16499,7 @@ function parseGLB(buf){
 function acc(g,bin,idx){
  const a=g.accessors[idx],bv=g.bufferViews[a.bufferView];
  const comp={5120:Int8Array,5121:Uint8Array,5122:Int16Array,5123:Uint16Array,5125:Uint32Array,5126:Float32Array}[a.componentType];
- const ncomp={SCALAR:1,VEC2:2,VEC3:3,VEC4:4,MAT3:9,MAT4:16}[a.type]; /*3.7.6 IBM是MAT4,不补则逆绑定矩阵全NaN身体不渲染*/
+ const ncomp={SCALAR:1,VEC2:2,VEC3:3,VEC4:4,MAT3:9,MAT4:16}[a.type]; /*3.7.8 IBM是MAT4,不补则逆绑定矩阵全NaN身体不渲染*/
  const start=(bv.byteOffset||0)+(a.byteOffset||0);
  if(bv.byteStride&&bv.byteStride!==comp.BYTES_PER_ELEMENT*ncomp){
   const out=new comp(a.count*ncomp),src=new comp(bin,start);
@@ -16629,7 +16631,7 @@ function hideOldPlantsRuntime(){
   if(skip)return;
   killP.push(o);hidden++;
  });
- killP.forEach(o=>{try{if(o.parent)o.parent.remove(o);if(o.geometry)o.geometry.dispose()}catch(e){}});
+ killP.forEach(o=>{try{if(o.parent)o.parent.remove(o);/*3.7.8 不dispose共享几何,防共用网格消失闪烁*/}catch(e){}});
  state.oldHiddenRuntime=hidden;
 }
 setInterval(hideOldPlantsRuntime,900);setTimeout(hideOldPlantsRuntime,800);hideOldPlantsRuntime();
@@ -17080,7 +17082,7 @@ const karaoke={text:'',tokens:[],idx:-1,timer:0,playing:false,paused:false,start
  state(){return{text:this.text,tokens:this.tokens.map(t=>t.text),idx:this.idx,playing:this.playing,paused:this.paused,rate:rate()}}
 };
 overlay('tqKaraoke34','🎤 白板指读 · 读到哪，颜色到哪');
-/* 3.7.6 笔顺弹窗已删:逐笔笔顺只在白板田字格(tongqu30-whiteboard) */
+/* 3.7.8 笔顺弹窗已删:逐笔笔顺只在白板田字格(tongqu30-whiteboard) */
 /* ---------- 作品/歌曲存储、评分排行 ---------- */
 const seedArt=[['阳光小明','🌈 童趣小镇','#74c0fc','🌈🏠🌳'],['甜美朵朵','🌸 樱花公园','#ffd6ec','🌸🦋🌷'],['聪明美美','🚀 星空火箭','#b197fc','🚀⭐🌙']].map((a,i)=>({id:'seed-art-'+i,author:a[0],title:a[1],img:'data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="420"><rect width="600" height="420" fill="'+a[2]+'"/><circle cx="500" cy="80" r="48" fill="#ffd43b"/><text x="300" y="235" font-size="92" text-anchor="middle">'+a[3]+'</text></svg>'),likes:8+i*3,ratings:{seed1:5,seed2:5,seed3:4},created:Date.now()-i*86400000,seed:true}));
 const seedSongs=[['机灵乐乐','拍手歌 · 优秀跟唱','clap'],['活泼跳跳','数字歌 · 优秀跟唱','numbers'],['勇敢强强','季节歌 · 优秀跟唱','seasons']].map((a,i)=>({id:'seed-song-'+i,author:a[0],title:a[1],songId:a[2],likes:9+i*2,ratings:{seed1:5,seed2:4,seed3:5},created:Date.now()-i*86400000,seed:true,audio:''}));
@@ -17793,7 +17795,7 @@ menu.innerHTML='<button class="close36" aria-label="关闭">✕</button>'+
 document.body.append(menu);
 function closeMenu36(){menu.style.display='none'}
 function openMenu36(){
- /* 3.7.6 只保留小物品动作，菜单顶部不再放NPC/主互动入口 */
+ /* 3.7.8 只保留小物品动作，菜单顶部不再放NPC/主互动入口 */
  try{paintMenu376()}catch(e){}
  menu.style.display='block';
 }
@@ -17805,7 +17807,7 @@ menu.querySelector('.close36').onclick=closeMenu36;
  act.onclick=()=>{menu.style.display==='block'?closeMenu36():openMenu36()};
 })();
 
-/* ---- 3.7.6 可互动小物品：拿起/放下/扔出/坐下对所有小物品生效 ----
+/* ---- 3.7.8 可互动小物品：拿起/放下/扔出/坐下对所有小物品生效 ----
    根因：旧版 pickup/putdown/throw 写死只操作软球 ball，点其它物品只有
    气泡提示、物品不动。现在建注册表：展示台物品(userData.slug)、室内
    学习物品(item31_前缀/userData.word)、小镇/室内小件(长椅/椅子/沙发/小道具)
@@ -18380,8 +18382,8 @@ function applyPose(root,bones,t,dt,isHero){
  root.rotation.z=rz;
  root.scale.y=root.userData._baseScaleY36*sy;
  root.rotation.y=root.userData._baseRy35+spinY;
- /* 3.7.6 混元小男孩手贴短裤毛边收敛: 手臂略外展+摆幅减半 */
- try{if(localStorage.getItem('tongqu-hero-char')==='hunyuanboy'){armR-=0.14;armL+=0.14;armRx*=0.55;armLx*=0.55}}catch(e){}
+ /* 3.7.8 混元小男孩手贴短裤毛边收敛: 手臂略外展+摆幅减半 */
+ try{if(localStorage.getItem('tongqu-hero-char')==='hunyuanboy'){armR-=0.05;armL+=0.05;armRx*=0.85;armLx*=0.85}}catch(e){}
  const aR=boneBy(bones,/RightArm$/),aL=boneBy(bones,/LeftArm$/),hd=boneBy(bones,/Head$/);
  if(aR){aR.rotation.z+=armR;aR.rotation.x+=armRx}
  if(aL){aL.rotation.z+=armL;aL.rotation.x+=armLx}
@@ -18470,7 +18472,7 @@ function parseGLB(buf){
 function acc(g,bin,idx){
  const a=g.accessors[idx],bv=g.bufferViews[a.bufferView];
  const comp={5120:Int8Array,5121:Uint8Array,5122:Int16Array,5123:Uint16Array,5125:Uint32Array,5126:Float32Array}[a.componentType];
- const ncomp={SCALAR:1,VEC2:2,VEC3:3,VEC4:4,MAT3:9,MAT4:16}[a.type]; /*3.7.6 IBM是MAT4,不补则逆绑定矩阵全NaN身体不渲染*/
+ const ncomp={SCALAR:1,VEC2:2,VEC3:3,VEC4:4,MAT3:9,MAT4:16}[a.type]; /*3.7.8 IBM是MAT4,不补则逆绑定矩阵全NaN身体不渲染*/
  const start=(bv.byteOffset||0)+(a.byteOffset||0);
  if(bv.byteStride&&bv.byteStride!==comp.BYTES_PER_ELEMENT*ncomp){
   const out=new comp(a.count*ncomp),src=new comp(bin,start);
@@ -18521,10 +18523,10 @@ function buildModel(gender,tint){
    geo.setAttribute('skinWeight',new THREE.BufferAttribute(new Float32Array(w.data),4));
   }
   if(prim.indices!==undefined)geo.setIndex(new THREE.BufferAttribute(new Uint32Array(acc(g,bin,prim.indices).data),1));
-  const mat=new THREE.MeshStandardMaterial({vertexColors:!!geo.attributes.color,roughness:.78,metalness:0,color:tint}); /*3.7.6 Meshy无COLOR_0,vertexColors开着会把身体染没,按有无顶点色开关*/
+  const mat=new THREE.MeshStandardMaterial({vertexColors:!!geo.attributes.color,roughness:.78,metalness:0,color:tint}); /*3.7.8 Meshy无COLOR_0,vertexColors开着会把身体染没,按有无顶点色开关*/
   if(bones.length&&prim.attributes.JOINTS_0!==undefined){
    mesh=new THREE.SkinnedMesh(geo,mat);
-   /*3.7.6 骨骼已在root层级里,再把骨骼父级挂到mesh下会成环导致身体不渲染,删此行只bind*/
+   /*3.7.8 骨骼已在root层级里,再把骨骼父级挂到mesh下会成环导致身体不渲染,删此行只bind*/
    const skeleton=new THREE.Skeleton(bones,inverses.length?inverses:undefined);
    mesh.bind(skeleton,new THREE.Matrix4());
   }else mesh=new THREE.Mesh(geo,mat);
@@ -18550,7 +18552,7 @@ function buildModel(gender,tint){
 }
 
 function boneBy(bones,re){return bones.find(b=>re.test(b.name))}
-const POOL_SIZE=16;let pool=[],poolReady=false,teacherClone=null; /*3.7.6 池+2,广场/街道/商店NPC近处都有身体*/
+const POOL_SIZE=16;let pool=[],poolReady=false,teacherClone=null; /*3.7.8 池+2,广场/街道/商店NPC近处都有身体*/
 function ensureModels(cb){
  const need=[];
  if(!window.TONGQU_MESHY_GLB_B64)need.push('meshy-model.js');
@@ -18604,7 +18606,7 @@ function assignPool(now){
   eggs.sort((a,b)=>{
    const pa=new THREE.Vector3(),pb=new THREE.Vector3();
    a.getWorldPosition(pa);b.getWorldPosition(pb);
-   /*3.7.6 小镇NPC优先分到模型(距离奖励),免得被远处锚点挤掉又变隐形*/
+   /*3.7.8 小镇NPC优先分到模型(距离奖励),免得被远处锚点挤掉又变隐形*/
     const bonus=g=>/^tqNpc36_/.test(g.name||'')?14:/^tqLifeNpc36_(boss|clerk)_/.test(g.name||'')?8:/^tqLifeNpc36_cust_/.test(g.name||'')?4:0; /*司机在车里不抢名额*/
     return (pa.distanceTo(cam)-bonus(a))-(pb.distanceTo(cam)-bonus(b))});
  }catch(e){}
@@ -18682,9 +18684,9 @@ function tick(){
   if(!c.assigned||!c.group.visible)return;
   c.group.position.copy(c.assigned.position);
   c.group.rotation.copy(c.assigned.rotation);
-  const s=c.assigned.scale.x||1;const npcBoost=/^tq(Npc36|LifeNpc36)_/.test(c.assigned.name||'')?1.3:1; /*3.7.6 小镇NPC放大看得见*/
+  const s=c.assigned.scale.x||1;const npcBoost=/^tq(Npc36|LifeNpc36)_/.test(c.assigned.name||'')?1.3:1; /*3.7.8 小镇NPC放大看得见*/
   c.group.scale.setScalar(Math.max(.72,Math.min(1.25,s))*npcBoost);
-   /*3.7.6 职业色上身:警察蓝/店员绿/医生白等,混白不染脸太重*/
+   /*3.7.8 职业色上身:警察蓝/店员绿/医生白等,混白不染脸太重*/
    try{const col=c.assigned.userData&&c.assigned.userData.npcColor;
     if(col!==undefined&&c._npcTint!==col&&c.model.mesh){c._npcTint=col;
      c.model.mesh.material.color.copy(new THREE.Color(col).lerp(new THREE.Color(0xffffff),.16))}}catch(e){}
@@ -19584,14 +19586,14 @@ function rebuild(){
    }
    if(!o.isMesh||!o.geometry||excluded(o))return;
    const mat=o.material;
-   if(mat&&mat.transparent&&mat.opacity<.9)return;
+   if(mat&&mat.transparent&&mat.opacity<.55)return;
    if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();
    if(!o.geometry.boundingBox)return;
    const box=new THREE.Box3().copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld);
    const sx=box.max.x-box.min.x,sz=box.max.z-box.min.z,sy=box.max.y-box.min.y;
-   if(sy<.8||box.max.y<.85||box.min.y>1.6)return; /* 地面/屋顶/高空装饰不挡 */
-   if(sx<.75&&sz<.75)return; /* 小物件不挡 */
-   if(sx>15||sz>15)return; /* 大地面/广场底座 */
+   if(sy<.45||box.max.y<.5||box.min.y>1.6)return; /* 地面/屋顶/高空装饰不挡 */
+   if(sx<.45&&sz<.45)return; /* 小物件不挡 */
+   if(sx>26||sz>26)return; /* 大地面/广场底座 */
    const k=[box.min.x,box.min.z,box.max.x,box.max.z,box.max.y].map(v=>v.toFixed(1)).join(',');
    if(seen.has(k))return;seen.add(k);
    colliders.push({minX:box.min.x,maxX:box.max.x,minZ:box.min.z,maxZ:box.max.z,top:box.max.y});
@@ -19618,7 +19620,7 @@ function nearColliders(x,z){
 function nearDoor(x,z){
  try{
   if(typeof houseObjs==='undefined')return false;
-  return houseObjs.some(o=>o.doorWorld&&Math.hypot(x-o.doorWorld.x,z-o.doorWorld.z)<1.7);
+  return houseObjs.some(o=>o.doorWorld&&Math.hypot(x-o.doorWorld.x,z-o.doorWorld.z)<1.25);
  }catch(e){return false}
 }
 function groundAt(x,z,maxTop){
@@ -19641,7 +19643,7 @@ function resolve(){
  for(let pass=0;pass<3;pass++){
   nearColliders(p.x,p.z).forEach(c=>{
    if(c.top<=physY+.55)return; /* 台阶/低台可走上或已站在上面 */
-   if(door&&Math.hypot((c.minX+c.maxX)/2-p.x,(c.minZ+c.maxZ)/2-p.z)<4.2)return; /* 门洞可进出 */
+   if(door&&Math.hypot((c.minX+c.maxX)/2-p.x,(c.minZ+c.maxZ)/2-p.z)<2.6)return; /* 门洞可进出 */
    const minX=c.minX-R,maxX=c.maxX+R,minZ=c.minZ-R,maxZ=c.maxZ+R;
    if(p.x>minX&&p.x<maxX&&p.z>minZ&&p.z<maxZ){
     const dxl=p.x-minX,dxr=maxX-p.x,dzl=p.z-minZ,dzr=maxZ-p.z;
@@ -19722,7 +19724,7 @@ let lastT=performance.now(),lastAction='';
 function tick(){
  requestAnimationFrame(tick);
  const now=performance.now(),dt=Math.min(.12,(now-lastT)/1000);lastT=now;
- if(now-builtAt>20000)rebuild();
+ if(now-builtAt>60000)rebuild();
  if(typeof hero==='undefined'||!hero)return;
  /* 攀爬动作靠近高墙 -> 爬上屋顶 */
  try{
@@ -19921,7 +19923,7 @@ function truckLike(g,v,opt){
 }
 /* ---- 车队停放：广场南侧车辆区，警车在最前 ---- */
 const LOT={x:-2,z:58};
-makeVehicle('police','警车',LOT.x,LOT.z,Math.PI/2,(g,v)=>{
+makeVehicle('police','警车',-25.85,85,0,(g,v)=>{
  carLike(g,v,{color:0xffffff,stripe:0x1971c2,label:'公安 POLICE',labelBg:'#1971c2'});
  box(g,3.0,.34,1.58,0x1971c2,-.1,.42,0);
  /* 警灯红蓝闪烁 + 警徽 */
@@ -19937,7 +19939,7 @@ makeVehicle('police','警车',LOT.x,LOT.z,Math.PI/2,(g,v)=>{
   sph(g,.09,0x1971c2,.95,.78,s*.85,1,1,.4);
  });
 });
-makeVehicle('fire','消防车',LOT.x+5.4,LOT.z,Math.PI/2,(g,v)=>{
+makeVehicle('fire','消防车',31.85,85,Math.PI,(g,v)=>{
  truckLike(g,v,{color:0xe03131,boxColor:0xff6b6b,label:'消防救援',labelBg:'#c92a2a',len:5.6});
  /* 云梯 + 水带卷盘 + 警灯 */
  const ladder=new THREE.Group();ladder.position.set(-.9,2.45,0);ladder.rotation.z=.1;g.add(ladder);
@@ -19949,7 +19951,7 @@ makeVehicle('fire','消防车',LOT.x+5.4,LOT.z,Math.PI/2,(g,v)=>{
  const rl=box(g,.5,.16,.42,new THREE.MeshStandardMaterial({color:0xff4757,emissive:0xff0000,emissiveIntensity:1.4}),1.8,1.95,0);
  v.lights=[rl];
 });
-makeVehicle('ambulance','救护车',LOT.x-5.2,LOT.z,Math.PI/2,(g,v)=>{
+makeVehicle('ambulance','救护车',-24.15,85,Math.PI,(g,v)=>{
  carLike(g,v,{color:0xffffff,stripe:0xe03131,label:'120 急救',labelBg:'#e03131',van:true,len:4.2,hgt:1.7,wid:1.7});
  [-1,1].forEach(s=>{
   box(g,.62,.2,.04,0xe03131,-1.15,1.18,s*.9);
@@ -19958,16 +19960,16 @@ makeVehicle('ambulance','救护车',LOT.x-5.2,LOT.z,Math.PI/2,(g,v)=>{
  const rl=box(g,.55,.15,.42,new THREE.MeshStandardMaterial({color:0x4dabf7,emissive:0x0066ff,emissiveIntensity:1.2}),1.25,1.85,0);
  v.lights=[rl];
 });
-makeVehicle('bus','公交车',LOT.x+11.4,LOT.z,Math.PI/2,(g,v)=>{
+makeVehicle('bus','公交车',-10,66.15,-Math.PI/2,(g,v)=>{
  carLike(g,v,{color:0x4dabf7,stripe:0xffffff,label:'童趣公交',labelBg:'#1971c2',van:true,len:6.2,hgt:2.15,wid:1.95});
  for(let i=0;i<5;i++)seats(g,-1.8+i*.85,.45);
 });
-makeVehicle('schoolbus','校车',LOT.x-11,LOT.z,Math.PI/2,(g,v)=>{
+makeVehicle('schoolbus','校车',30.15,85,0,(g,v)=>{
  carLike(g,v,{color:0xffd43b,stripe:0x343a40,label:'校车 SCHOOL',labelBg:'#e8590c',van:true,len:5.6,hgt:2.0,wid:1.9});
  sph(g,.16,new THREE.MeshStandardMaterial({color:0xff4757,emissive:0xff0000,emissiveIntensity:.9}),2.55,1.75,.7);
  sph(g,.16,new THREE.MeshStandardMaterial({color:0xff4757,emissive:0xff0000,emissiveIntensity:.9}),2.55,1.75,-.7);
 });
-makeVehicle('taxi','出租车',LOT.x,LOT.z+5.6,Math.PI/2,(g,v)=>{
+makeVehicle('taxi','出租车',0,105.85,Math.PI/2,(g,v)=>{
  carLike(g,v,{color:0xffd43b,stripe:0x343a40,label:'出租车 TAXI',labelBg:'#343a40'});
  textPlate(g,'TAXI',0,1.42,0,.75,'#343a40','#ffffff');
  box(g,.72,.2,.34,0xffffff,0,1.4,0);
@@ -19975,15 +19977,15 @@ makeVehicle('taxi','出租车',LOT.x,LOT.z+5.6,Math.PI/2,(g,v)=>{
 makeVehicle('car','小汽车',LOT.x+5.4,LOT.z+5.6,Math.PI/2,(g,v)=>{
  carLike(g,v,{color:0xff6b9d,stripe:0xffffff});
 });
-makeVehicle('truck','货车',LOT.x-5.6,LOT.z+5.6,Math.PI/2,(g,v)=>{
+makeVehicle('truck','货车',10,104.15,-Math.PI/2,(g,v)=>{
  truckLike(g,v,{color:0x51cf66,label:'童趣物流',labelBg:'#2f9e44'});
 });
-makeVehicle('sprinkler','洒水车',LOT.x+11.4,LOT.z+5.6,Math.PI/2,(g,v)=>{
+makeVehicle('sprinkler','洒水车',-10,67.85,Math.PI/2,(g,v)=>{
  truckLike(g,v,{color:0x22b8cf,boxColor:0xa5d8ff,label:'洒水车',labelBg:'#1098ad'});
  const tank=cyl(g,.78,.78,2.6,0x74c0fc,-.9,1.25,0,24);tank.rotation.z=Math.PI/2;
  for(let i=-2;i<=2;i++)sph(g,.07,0xbdefff,-2.75,.55,i*.32);
 });
-makeVehicle('garbage','垃圾车',LOT.x-11.4,LOT.z+5.6,Math.PI/2,(g,v)=>{
+makeVehicle('garbage','垃圾车',10,66.15,-Math.PI/2,(g,v)=>{
  truckLike(g,v,{color:0x94d82d,boxColor:0xd3f9d8,label:'垃圾分类',labelBg:'#5c940d'});
  box(g,.7,1.1,1.7,0x74b816,-2.75,1.0,0);
 });
@@ -20015,7 +20017,7 @@ function bikeLike(g,v,opt){
 }
 makeVehicle('bicycle','自行车',LOT.x-16.5,LOT.z,Math.PI/2,(g,v)=>bikeLike(g,v,{color:0xe8590c,basket:true}));
 makeVehicle('ebike','电动车',LOT.x-16.5,LOT.z+3.2,Math.PI/2,(g,v)=>bikeLike(g,v,{color:0x7048e8,motor:true}));
-makeVehicle('tricycle','三轮车',LOT.x-16.5,LOT.z+6.4,Math.PI/2,(g,v)=>{
+makeVehicle('tricycle','三轮车',10,67.85,Math.PI/2,(g,v)=>{
  bikeLike(g,v,{color:0x2f9e44,basket:true});
  wheel(g,-.62,.55,.4,.07);wheel(g,-.62,-.55,.4,.07);
  box(g,.85,.5,1.25,0xffd8a8,-.95,.78,0);
@@ -20058,7 +20060,7 @@ function hideOldVehicles(){
   });
  }catch(e){}
 }
-setInterval(hideOldVehicles,2000);setTimeout(hideOldVehicles,1500);
+let hideN377=0;const hideIv377=setInterval(()=>{hideOldVehicles();if(++hideN377>=5)clearInterval(hideIv377)},5000);setTimeout(hideOldVehicles,1500); /*3.7.8 有限次,不再每2秒全镇traverse*/
 /* ---- 乘坐驾驶 ---- */
 let driving=null;
 const keys36={};
@@ -20081,8 +20083,15 @@ function exitDrive(){
  if(!driving)return false;
  const v=driving;driving=null;v.speed=0;openDoors(v,true);
  try{
-  const side=new THREE.Vector3(1.6,0,0).applyAxisAngle(new THREE.Vector3(0,1,0),v.heading-Math.PI/2);
-  hero.position.set(v.group.position.x+side.x,0,v.group.position.z+side.z);
+  let placed377=false;
+  for(const off377 of [1.9,-1.9,2.8,-2.8]){
+   const side=new THREE.Vector3(off377,0,0).applyAxisAngle(new THREE.Vector3(0,1,0),v.heading-Math.PI/2);
+   const lx=v.group.position.x+side.x,lz=v.group.position.z+side.z;
+   if(lx<-84||lx>84||lz<-58||lz>152)continue;
+   let bad377=false;
+   try{if(window.TONGQU_COLLISION36&&TONGQU_COLLISION36.testBlocked(v.group.position.x,v.group.position.z,lx,lz))bad377=true}catch(e){}
+   if(!bad377){hero.position.set(lx,0,lz);placed377=true;break}}
+  if(!placed377)hero.position.set(v.group.position.x,0,v.group.position.z+2.2);
  }catch(e){}
  setTimeout(()=>openDoors(v,false),900);
  return true;
@@ -20107,8 +20116,13 @@ function tick(){
   v.speed+=((fwd*7)-v.speed)*Math.min(1,dt*2.2);
   if(Math.abs(v.speed)>.08)v.heading+=turn*dt*.85*Math.sign(v.speed);
   v.group.rotation.y=v.heading-Math.PI/2;
-  v.group.position.x+=Math.sin(v.heading)*v.speed*dt;
-  v.group.position.z+=Math.cos(v.heading)*v.speed*dt;
+  const nx377=Math.max(-84,Math.min(84,v.group.position.x+Math.sin(v.heading)*v.speed*dt));
+  const nz377=Math.max(-58,Math.min(152,v.group.position.z+Math.cos(v.heading)*v.speed*dt));
+  let blocked377=false;
+  try{if(window.TONGQU_COLLISION36&&Math.abs(v.speed)>.4&&
+   TONGQU_COLLISION36.testBlocked(v.group.position.x,v.group.position.z,nx377,nz377))blocked377=true}catch(e){}
+  if(!blocked377)vehicles.forEach(o=>{if(o!==v&&Math.hypot(nx377-o.group.position.x,nz377-o.group.position.z)<2.4)blocked377=true});
+  if(blocked377)v.speed*=.25;else{v.group.position.x=nx377;v.group.position.z=nz377}
   v.wheels.forEach(w=>{w.rotation.z-=v.speed*dt/.34});
   try{
    const seat=v.seat.clone().applyAxisAngle(new THREE.Vector3(0,1,0),v.heading-Math.PI/2);
@@ -20176,7 +20190,7 @@ function clear3D(){
 function buildArrows(){
  clear3D();
  if(!target||typeof scene==='undefined')return;
- /* 3.7.6 黄箭头/橙色光柱/圆环已删,只留目标名字牌+绿色细虚线 */
+ /* 3.7.8 黄箭头/橙色光柱/圆环已删,只留目标名字牌+绿色细虚线 */
  outline=new THREE.Group();outline.name='tqGuideOutline36';
  const cv=document.createElement('canvas');cv.width=512;cv.height=128;
  const q=cv.getContext('2d');q.fillStyle='rgba(255,255,255,.97)';
@@ -20215,7 +20229,7 @@ hand.onclick=()=>{
 };
 /* 自动发现下一步目标：主要按钮/任务建筑/最近可互动建筑门 */
 function discover(){
- /* 3.7.6：不按最近建筑兜底（旧版总像固定去果园）；指引目标只由
+ /* 3.7.8：不按最近建筑兜底（旧版总像固定去果园）；指引目标只由
     当前任务/下一关（fixGuidance）或玩家手动点选（手动目标）设定。 */
  return null;
 }
@@ -20280,7 +20294,7 @@ const audit={sphere:0,cone:0,torus:0,box:0,cylinder:0,hidden:0,keptStructure:0};
 function inKeep(o){
  let p=o;
  while(p){
-  if(p.name&&/tqVehicle36|tqGuide|tqActionBall|tongquMeshy|tqFriend|tqClone|tqGoods376|tqPlaza375/i.test(p.name))return true;
+  if(p.name&&/tqVehicle36|tqGuide|tqActionBall|tongquMeshy|tqFriend|tqClone|tqGoods376|tqGoods377|tqPlaza375|tqShop36|tqLandmark36|tqLifeNpc|tqNpc36|tqMarket377|tqResidential|cherry|hunyuan|amusement|startup|traffic|fountain|bench|playground|swing|slide|trampoline|sign|label|animal|pet/i.test(p.name))return true;
   p=p.parent;
  }
  return false;
@@ -20313,11 +20327,11 @@ function sweep(){
    if(hide){kill36.push(o);audit.hidden++}
    else audit.keptStructure++;
   });
- kill36.forEach(o=>{try{if(o.parent)o.parent.remove(o);if(o.geometry)o.geometry.dispose()}catch(e){}});
+ kill36.forEach(o=>{try{if(o.parent)o.parent.remove(o);/*3.7.8 不dispose共享几何,防共用网格消失闪烁*/}catch(e){}});
  }catch(e){}
  return audit;
 }
-setInterval(sweep,1800);setTimeout(sweep,1200);sweep();
+let sweepN377=0;const sweepIv377=setInterval(()=>{sweep();if(++sweepN377>=3)clearInterval(sweepIv377)},7000);setTimeout(sweep,1200);sweep(); /*3.7.8 清扫只跑前几轮,不再每1.8秒全镇traverse*/
 window.TONGQU_GEOMETRY36={audit:()=>Object.assign({},audit),sweep};
 })();
 </script>
@@ -20328,7 +20342,7 @@ window.TONGQU_GEOMETRY36={audit:()=>Object.assign({},audit),sweep};
 (function(){
 'use strict';
 if(typeof town==='undefined'||typeof THREE==='undefined')return;
-const DEFS=[ /*3.7.6 NPC显眼分布(末位=走动半径):广场6/街道4/商店店员/学校老师+2学生/医院医生/农场店农民;出生点(0,44)走廊与喷泉不挡,白天都在岗位附近走动,夜里回家逻辑不变*/
+const DEFS=[ /*3.7.8 NPC显眼分布(末位=走动半径):广场6/街道4/商店店员/学校老师+2学生/医院医生/农场店农民;出生点(0,44)走廊与喷泉不挡,白天都在岗位附近走动,夜里回家逻辑不变*/
  ['police','👮 警察叔叔',0x1971c2,-4.5,40.5,'过马路走斑马线，找我帮忙。','夜里巡逻，保护小镇',1.4],
  ['resident','🏠 居民阿姨',0xff8fab,4.5,40.5,'今天小镇真热闹呀！','回家休息啦',1.4],
  ['kid','🧒 小朋友',0xffd43b,6,35.5,'我们一起去公园玩吧！','我要回家写作业啦',1.8],
@@ -20344,7 +20358,7 @@ const DEFS=[ /*3.7.6 NPC显眼分布(末位=走动半径):广场6/街道4/商店
  ['student','🎒 学生小明',0x74c0fc,-23.5,-44.6,'老师好！今天学新汉字。','放学回家啦',1.6],
  ['student2','🎒 学生朵朵',0xff8fab,-17.8,-44.4,'我背好书包啦！','放学回家啦',1.6],
  ['doctor','🩺 医生',0xffffff,32,-45.2,'多喝水，早睡觉，身体棒棒。','医院夜班，我在值班',1.4],
- ['farmer','🧑‍🌾 农民伯伯',0x94d82d,14.8,65.2,'今年的菜长得真好！','收工回家吃饭啦',1.8]
+ ['farmer','🧑‍🌾 农民伯伯',0x94d82d,14.8,70.8,'今年的菜长得真好！','收工回家吃饭啦',1.8]
 ];
 const npcs=[];
 function labelSprite(text){
@@ -20356,15 +20370,15 @@ function labelSprite(text){
  q.textAlign='center';q.textBaseline='middle';q.fillText(text,256,58);
  const t=new THREE.CanvasTexture(cv);if(THREE.SRGBColorSpace)t.colorSpace=THREE.SRGBColorSpace;
  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthTest:false}));
- sp.scale.set(2.05,.45,1);sp.renderOrder=8;return sp; /*3.7.6 名字牌放大看得清*/
+ sp.scale.set(2.05,.45,1);sp.renderOrder=8;return sp; /*3.7.8 名字牌放大看得清*/
 }
 DEFS.forEach((d,i)=>{
  const g=new THREE.Group();g.name='tqNpc36_'+d[0];
  g.position.set(d[3],0,d[4]);
  g.userData.arms=[new THREE.Group(),new THREE.Group()]; /* 模型池挂载3D形象 */
- g.userData.npc36=d[0];g.userData.npcColor=d[2]; /*3.7.6 职业色:模型池给身体上色+脚下色环*/
+ g.userData.npc36=d[0];g.userData.npcColor=d[2]; /*3.7.8 职业色:模型池给身体上色+脚下色环*/
  if(/kid|student/.test(d[0]))g.scale.setScalar(.82);
-  /*3.7.6 根因修复:锚点此前没进人物注册表,模型池从不给它挂3D身体,只剩隐形小球+名字牌,所以找不到NPC*/
+  /*3.7.8 根因修复:锚点此前没进人物注册表,模型池从不给它挂3D身体,只剩隐形小球+名字牌,所以找不到NPC*/
  try{if(window.TONGQU_CHARACTER&&TONGQU_CHARACTER.registry&&!TONGQU_CHARACTER.registry.includes(g))TONGQU_CHARACTER.registry.push(g)}catch(e){}
  const body=new THREE.Mesh(new THREE.SphereGeometry(.01,4,4),
   new THREE.MeshBasicMaterial({visible:false}));
@@ -20412,7 +20426,7 @@ function tick(){
   /* 名字牌中远距可见找得到人,太远才隐藏不遮挡 */
   try{
    const hd=Math.hypot(hero.position.x-n.group.position.x,hero.position.z-n.group.position.z);
-   n.label.visible=hd<32;n.prop.visible=hd<24;if(n.ring)n.ring.visible=hd<36;
+   n.label.visible=hd<20;n.prop.visible=hd<24;if(n.ring)n.ring.visible=hd<36;
    if(hd<2.4&&now-n.lastSay>14000){
     n.lastSay=now;
     const tEl=document.getElementById('toast');
@@ -20460,7 +20474,7 @@ function labelSprite(text,scale=1,bg='#ffffff',fg='#47256d'){
 function npcAnchor(id,name,x,z){
  const g=new THREE.Group();g.name='tqLifeNpc36_'+id;g.position.set(x,0,z);
  g.userData.arms=[new THREE.Group(),new THREE.Group()];
- /*3.7.6 同根因修复:老板/店员/顾客/司机锚点注册进人物模型池才有3D身体;职业色区分*/
+ /*3.7.8 同根因修复:老板/店员/顾客/司机锚点注册进人物模型池才有3D身体;职业色区分*/
  g.userData.npcColor=id.startsWith('boss')?0xff922b:id.startsWith('clerk')?0x51cf66:id.startsWith('driver')?0x4dabf7:0xff8fab;
  try{if(window.TONGQU_CHARACTER&&TONGQU_CHARACTER.registry&&!TONGQU_CHARACTER.registry.includes(g))TONGQU_CHARACTER.registry.push(g)}catch(e){}
  const body=new THREE.Mesh(new THREE.SphereGeometry(.01,4,4),
@@ -20493,17 +20507,17 @@ function trafficState(now){
  return t<8?'green':t<10?'yellow':'red';
 }
 /* ---- 车辆生活路线 ---- */
-const ROUTES=[ /*3.7.6 路线避开出生走廊，警车等不再挡出生前景*/
- {id:'sprinkler',job:'洒水扫街',speed:2.2,stops:[[16,54],[16,66],[-16,66],[-16,54]]},
- {id:'garbage',job:'收垃圾',speed:2.0,stops:[[-14.5,55.5],[-14.5,64.5],[14.5,64.5],[14.5,55.5]]},
- {id:'tricycle',job:'快递送包裹',speed:2.6,stops:[[16,66],[-16,66],[-16,54],[16,54]]},
- {id:'bus',job:'公交停站',speed:3.0,stops:[[16,54],[16,66],[-16,66],[-16,54]],dwell:3500},
- {id:'schoolbus',job:'校车停站',speed:2.7,stops:[[-14.5,55.5],[-14.5,64.5],[14.5,64.5],[14.5,55.5]],dwell:3500},
- {id:'police',job:'警车巡逻',speed:3.4,stops:[[16,66],[-16,66],[-16,54],[16,54]]},
- {id:'truck',job:'货车送货',speed:2.4,stops:[[14.5,64.5],[14.5,55.5],[-14.5,55.5],[-14.5,64.5]],dwell:3000},
- {id:'taxi',job:'出租载客',speed:3.2,stops:[[16,54],[16,66],[-16,66],[-16,54]],dwell:3000},
- {id:'ambulance',job:'救护待命',speed:1.6,stops:[[-14.5,55.5],[-14.5,64.5],[14.5,64.5],[14.5,55.5]],dwell:6000},
- {id:'fire',job:'消防待命',speed:1.5,stops:[[14.5,64.5],[14.5,55.5],[-14.5,55.5],[-14.5,64.5]],dwell:6000}
+const ROUTES=[ /*3.7.8 路线避开出生走廊，警车等不再挡出生前景*/
+ {id:'sprinkler',job:'洒水扫街',speed:2.4,stops:[[30.15,67.85],[30.15,104.15],[-24.15,104.15],[-24.15,67.85]]},
+ {id:'garbage',job:'收垃圾',speed:2.2,stops:[[-25.85,66.15],[-25.85,105.85],[31.85,105.85],[31.85,66.15]]},
+ {id:'tricycle',job:'快递送包裹',speed:2.8,stops:[[30.15,67.85],[30.15,104.15],[-24.15,104.15],[-24.15,67.85]]},
+ {id:'bus',job:'公交停站',speed:3.0,stops:[[-25.85,66.15],[-25.85,105.85],[31.85,105.85],[31.85,66.15]],dwell:3500},
+ {id:'schoolbus',job:'校车停站',speed:2.7,stops:[[30.15,104.15],[-24.15,104.15],[-24.15,67.85],[30.15,67.85]],dwell:3500},
+ {id:'police',job:'警车巡逻',speed:3.4,stops:[[-25.85,105.85],[31.85,105.85],[31.85,66.15],[-25.85,66.15]]},
+ {id:'truck',job:'货车送货',speed:2.5,stops:[[-24.15,104.15],[-24.15,67.85],[30.15,67.85],[30.15,104.15]],dwell:3000},
+ {id:'taxi',job:'出租载客',speed:3.2,stops:[[31.85,105.85],[31.85,66.15],[-25.85,66.15],[-25.85,105.85]],dwell:3000},
+ {id:'ambulance',job:'救护待命',speed:2.3,stops:[[-24.15,67.85],[30.15,67.85],[30.15,104.15],[-24.15,104.15]],dwell:6000},
+ {id:'fire',job:'消防待命',speed:2.1,stops:[[31.85,66.15],[-25.85,66.15],[-25.85,105.85],[31.85,105.85]],dwell:6000}
 ];
 const drivers={};
 ROUTES.forEach((r,i)=>{
@@ -20524,8 +20538,8 @@ const SHOPS=[
  ['bakery','🍞 面包房','老板·麦麦',0xff922b,-12,44,[['面包',4],['蛋糕',9],['牛奶',5]]],
  ['toy','🧸 玩具店','老板·乐乐',0x4dabf7,16,44,[['小汽车',12],['积木',10],['皮球',6]]],
  ['book','📚 书店','老板·文文',0x7048e8,22,44,[['故事书',8],['画册',7],['铅笔',2]]],
- ['restaurant','🍜 小餐厅','老板·香香',0xe8590c,-18,68,[['面条',9],['饺子',10],['果汁',5]]],
- ['farmshop','🥬 农场小店','老板·田田',0x51cf66,18,68,[['青菜',3],['鸡蛋',4],['玉米',3]]]
+ ['restaurant','🍜 小餐厅','老板·香香',0xe8590c,-18,72.5,[['面条',9],['饺子',10],['果汁',5]]],
+ ['farmshop','🥬 农场小店','老板·田田',0x51cf66,18,72.5,[['青菜',3],['鸡蛋',4],['玉米',3]]]
 ];
 const shops=[];
 SHOPS.forEach((s,i)=>{
@@ -20631,13 +20645,19 @@ function tick(){
     const ahead=hx*fx+hz*fz,side=Math.abs(hx*fz-hz*fx);
     if(ahead>0&&ahead<4.2&&side<1.5)stop=true; /* 避让行人 */
    }catch(e){}
+   if(!stop){try{const fx2=Math.sin(v.heading),fz2=Math.cos(v.heading);
+    for(const oid of ['sprinkler','garbage','tricycle','bus','schoolbus','police','truck','taxi','ambulance','fire']){
+     if(oid===r.id)continue;const ov=TONGQU_VEHICLES36.get(oid);if(!ov)continue;
+     const ox=ov.group.position.x-g.position.x,oz=ov.group.position.z-g.position.z;
+     const ahead2=ox*fx2+oz*fz2,side2=Math.abs(ox*fz2-oz*fx2);
+     if(ahead2>0.5&&ahead2<4.8&&side2<1.6&&Math.cos(ov.heading-v.heading)>0.35){stop=true;break} /*只避同向车,对向车道不停车防死锁*/}}catch(e){}}
    if(stop)return;
    const heading=Math.atan2(dx,dz);
    let dh=heading-v.heading;
    while(dh>Math.PI)dh-=Math.PI*2;while(dh<-Math.PI)dh+=Math.PI*2;
    v.heading+=Math.max(-dt*1.1,Math.min(dt*1.1,dh));
    g.rotation.y=v.heading-Math.PI/2;
-   const sp=r.speed*(Math.abs(dh)>.6?.35:1);
+   const sp=r.speed*(Math.abs(dh)>.9?.18:Math.abs(dh)>.45?.4:Math.abs(dh)>.18?.7:1);
    g.position.x+=Math.sin(v.heading)*sp*dt;
    g.position.z+=Math.cos(v.heading)*sp*dt;
    v.wheels.forEach(w=>{w.rotation.z-=sp*dt/.36});
@@ -20678,11 +20698,11 @@ function tick(){
    c.label.position.set(c.group.position.x,1.85,c.group.position.z);
   });
  });
- /*3.7.6 生活NPC脚环跟随+名字牌按距离显示(远处不穿墙飘牌)*/
+ /*3.7.8 生活NPC脚环跟随+名字牌按距离显示(远处不穿墙飘牌)*/
   try{const all=Object.values(drivers);shops.forEach(s=>all.push(s.boss,s.clerk,...s.customers));
    all.forEach(n=>{if(n.ring)n.ring.position.set(n.group.position.x,.13,n.group.position.z);
     const hd=Math.hypot(hero.position.x-n.group.position.x,hero.position.z-n.group.position.z);
-   n.label.visible=hd<32;if(n.ring)n.ring.visible=hd<36})}catch(e){}
+   n.label.visible=hd<20;if(n.ring)n.ring.visible=hd<36})}catch(e){}
   if(now-lastShopCheck>700){
   lastShopCheck=now;
   try{
@@ -20738,7 +20758,7 @@ function sweepIndoor(){
   }
  }catch(e){}
 }
-setInterval(sweepIndoor,900);setTimeout(sweepIndoor,1000);
+setInterval(sweepIndoor,2600);setTimeout(sweepIndoor,1000);
 window.TONGQU_INDOOR36={sweep:sweepIndoor};
 })();
 </script>
@@ -20927,7 +20947,7 @@ const portals=[];
  portals.push({x:p[0],z:p[1],group:g,ring,cool:0});
 });
 /* 存档点旗 */
-const checkpoint={x:4.6,z:41.5,group:new THREE.Group()}; /*3.7.6 移离出生点*/
+const checkpoint={x:4.6,z:41.5,group:new THREE.Group()}; /*3.7.8 移离出生点*/
 checkpoint.group.position.set(4.6,0,41.5);town.add(checkpoint.group);
 box(checkpoint.group,.1,2.4,.1,0x868e96,0,1.2,0);
 const flag=box(checkpoint.group,.85,.52,.05,0xff4757,.47,2.05,0);
@@ -21642,7 +21662,7 @@ setInterval(()=>{
 })();
 
 
-/* 3.7.6：左下角笔顺小窗（tqStroke361）已删除，逐笔笔顺融进室内白板右侧田字格（见 tongqu30-whiteboard drawBoardStroke）。 */
+/* 3.7.8：左下角笔顺小窗（tqStroke361）已删除，逐笔笔顺融进室内白板右侧田字格（见 tongqu30-whiteboard drawBoardStroke）。 */
 
 
 /* ---- 拼音标准朗读：声母+韵母+声调拼读，逐字变色同步，五档语速 ---- */
@@ -21681,7 +21701,7 @@ setInterval(()=>{
    if(!ch||!py||last===ch+py)return;
    last=ch+py;
    const info=parse(py);if(!info)return;
-   /* 3.7.6 拼音拼读信息由白板田字格下方拼音行显示，不再写左下小窗 */
+   /* 3.7.8 拼音拼读信息由白板田字格下方拼音行显示，不再写左下小窗 */
    window.__TQ_PINYIN361__=info;
    setTimeout(()=>speak361(info.text+'，'+ch),600);
   }catch(e){}
@@ -21767,7 +21787,7 @@ setInterval(()=>{
 })();
 
 
-/* 3.7.6 已删除每场景NPC互动按钮（和教练/老师/奶奶互动等），NPC与对话教学不受影响，互动只保留小物品动作 */
+/* 3.7.8 已删除每场景NPC互动按钮（和教练/老师/奶奶互动等），NPC与对话教学不受影响，互动只保留小物品动作 */
 window.TONGQU_SCENE_INTERACT361={map:{}};
 
 
@@ -21884,7 +21904,7 @@ body.tq362-collapsed #tqRail>button:not(#buyHouseBtn),body.tq362-collapsed #tqFr
  padding:7px 14px!important;font-size:13px!important;border-width:2px!important;border-radius:999px!important;
  text-align:center!important;z-index:10060!important;display:none!important}
 body.tq362-testedsound #tongquSpeechHelp{display:block!important}
-/* 3.7.6 左下笔顺小窗已删（笔顺上白板）；买房按钮在右侧 rail 首位，收起时常显 */
+/* 3.7.8 左下笔顺小窗已删（笔顺上白板）；买房按钮在右侧 rail 首位，收起时常显 */
 #buyHouseBtn{background:linear-gradient(135deg,#f59e0b,#ef4444)!important;color:#fff!important;border:3px solid #fff!important}
 #buyHouseBtn small{color:#fff!important;font-size:12px!important;font-weight:1000!important}
 `;
@@ -22209,7 +22229,7 @@ window.TONGQU_FIX362={
 
 
 <script id="tongqu372-fix">
-/* 童趣小镇 3.7.6 UI不重叠:右下操作提示移到跑/跳/互动按钮左侧上方;
+/* 童趣小镇 3.7.8 UI不重叠:右下操作提示移到跑/跳/互动按钮左侧上方;
    左上时钟面板收窄,不再盖住音乐厅名字牌。 */
 (function(){'use strict';
  const st=document.createElement('style');st.textContent=
@@ -22282,7 +22302,7 @@ function parseGLB(buf){
 function accData(g,bin,idx){
  const a=g.accessors[idx],bv=g.bufferViews[a.bufferView];
  const comp={5120:Int8Array,5121:Uint8Array,5122:Int16Array,5123:Uint16Array,5125:Uint32Array,5126:Float32Array}[a.componentType];
- const ncomp={SCALAR:1,VEC2:2,VEC3:3,VEC4:4,MAT3:9,MAT4:16}[a.type]; /*3.7.6 IBM是MAT4,不补则逆绑定矩阵全NaN身体不渲染*/
+ const ncomp={SCALAR:1,VEC2:2,VEC3:3,VEC4:4,MAT3:9,MAT4:16}[a.type]; /*3.7.8 IBM是MAT4,不补则逆绑定矩阵全NaN身体不渲染*/
  const start=(bv.byteOffset||0)+(a.byteOffset||0);
  if(bv.byteStride&&bv.byteStride!==comp.BYTES_PER_ELEMENT*ncomp){
   const out=new comp(a.count*ncomp),src=new comp(bin,start);
@@ -22358,7 +22378,7 @@ const iv=setInterval(()=>{
  tries++;
  if(typeof scene!=='undefined'&&typeof hero!=='undefined'){
   clearInterval(iv);
-  /* 3.7.6 vivid旧树/警车/物品组叠加已删,出生广场只留plaza+混元樱花 */
+  /* 3.7.8 vivid旧树/警车/物品组叠加已删,出生广场只留plaza+混元樱花 */
  }
  if(tries>40)clearInterval(iv);
 },1000);
@@ -22368,7 +22388,7 @@ window.TONGQU_37={vividScene,placed:()=>Object.keys(placed)};
 </script>
 
 <script id="tongqu373-fix">
-/* 3.7.6: 跑/跳/互动按钮触摸+鼠标可靠触发 */
+/* 3.7.8: 跑/跳/互动按钮触摸+鼠标可靠触发 */
 (function(){
 'use strict';
 window.__TQ_RUN__=false;
@@ -22504,7 +22524,7 @@ window.TONGQU_373={state:()=>({run:!!window.__TQ_RUN__,
 })();
 </script>
 <script>/*patch374*/
-/* 3.7.6 买房建造显眼入口：乐币买地块/房子+建造+家具装修 */
+/* 3.7.8 买房建造显眼入口：乐币买地块/房子+建造+家具装修 */
 (function(){
 'use strict';
 var LANG=document.title.includes('日语')||location.pathname.includes('japanese')?'ja':(document.title.includes('汉字')||location.pathname.includes('hanzi')?'zh':'en');
@@ -22525,7 +22545,7 @@ function spend(n){var s=load(SAVEKEY,{});var c=typeof s.coins==='number'?s.coins
 function own(){return load(OWNKEY,{plot:null,stage:0,built:false})}
 function saveOwn(o){try{localStorage.setItem(OWNKEY,JSON.stringify(o))}catch(e){}}
 var btn=document.createElement('button');btn.id='buyHouseBtn';btn.innerHTML='🏠<small>买房建造</small>';btn.title='买房建造：买地块/房子、建造、家具装修';
-/* 3.7.6 买房按钮放右边：进右侧功能键 rail 首位，不挡白板、不挡左下摇杆；rail 缺失时固定右上 */
+/* 3.7.8 买房按钮放右边：进右侧功能键 rail 首位，不挡白板、不挡左下摇杆；rail 缺失时固定右上 */
 btn.style.cssText='background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;border:3px solid #fff;box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer';
 var tqRailEl=document.getElementById('tqRail');
 if(tqRailEl){tqRailEl.insertBefore(btn,tqRailEl.firstChild)}
@@ -22585,7 +22605,7 @@ window.TONGQU_BUYHOUSE={open:function(){wrap.style.display='block';render()},get
 })();
 
 </script><script id="tongqu375-items">
-/* 童趣小镇 3.7.6 物品按需加载 (patch375-items.js)
+/* 童趣小镇 3.7.8 物品按需加载 (patch375-items.js)
  * 用法:
  *   TONGQU_ITEMS375.load('apple')                    -> Promise<THREE.Group|null> (克隆, 可直接 add)
  *   TONGQU_ITEMS375.load('item_apple', {size:1.2})   -> 归一化最大边长1.2m, 底部贴 y=0
@@ -22975,7 +22995,7 @@ function showcase(slugs, positions, opts) {
 }
 
 window.TONGQU_ITEMS375 = {
-  version: '3.7.6',
+  version: '3.7.8',
   load: load,
   loadGLB: loadGLB,
   showcase: showcase,
@@ -23007,7 +23027,7 @@ window.TONGQU_ITEMS375 = {
 
 </script>
 <script id="tongqu375-glue">
-/* 3.7.6 glue: world用items的Draco loader; 广场物品展示台按需加载6件代表物品 */
+/* 3.7.8 glue: world用items的Draco loader; 广场物品展示台按需加载6件代表物品 */
 window.__TQ375_LOAD_GLB__=function(u){return window.TONGQU_ITEMS375?TONGQU_ITEMS375.loadGLB(u):Promise.resolve(null)};
 (function(){var done=false;function go(){if(done)return;
  try{if(typeof mode!=='undefined'&&mode!=='town')return;
@@ -23038,7 +23058,7 @@ window.__TQ375_LOAD_GLB__=function(u){return window.TONGQU_ITEMS375?TONGQU_ITEMS
   var modal=document.getElementById('modeModal');
   var modalOn=modal&&getComputedStyle(modal).display!=='none';
   joy.style.display=(town&&!modalOn)?'block':'none';
-  /* 3.7.6 买房按钮在右侧 rail，不再避让左下摇杆；左下只留摇杆 */
+  /* 3.7.8 买房按钮在右侧 rail，不再避让左下摇杆；左下只留摇杆 */
   var bh=document.getElementById('buyHouseBtn');var rl=document.getElementById('tqRail');
   if(bh&&rl&&bh.parentNode!==rl)rl.insertBefore(bh,rl.firstChild);
   /* 引导标签必须看得见 */
@@ -23057,7 +23077,7 @@ window.__TQ375_LOAD_GLB__=function(u){return window.TONGQU_ITEMS375?TONGQU_ITEMS
 </script>
 <script id="tongqu375-world">
 /* ============================================================
-   童趣小镇 3.7.6 世界补丁（子任务 B，独立注入脚本）
+   童趣小镇 3.7.8 世界补丁（子任务 B，独立注入脚本）
    注入方式：父级把本文件作为 <script> 追加到 english/hanzi/japanese
    页面末尾（3.7.4 全部补丁之后）。不改原游戏任何文件。
    内容：
@@ -23450,7 +23470,7 @@ function computePath(hx, hz, tx, tz) {
   });
   return best;
 }
-/* 3.7.6 绿指引线：0.045m 细虚线（InstancedMesh 一次绘制），
+/* 3.7.8 绿指引线：0.045m 细虚线（InstancedMesh 一次绘制），
    虚线沿路径弧长排布、转弯处按段裁剪保持连续，缓慢向目标
    流动指示方向；贴地 y=0.13 + polygonOffset 防闪烁/被埋。 */
 var GUIDE_LINE_W = 0.045, GUIDE_DASH_LEN = 0.55, GUIDE_DASH_GAP = 0.4, GUIDE_DASH_MAX = 360;
@@ -23802,7 +23822,7 @@ function hideOldPlaza() {
       killOld.push(o); hidden++;
     }
   });
-  killOld.forEach(function(o){try{if(o.parent)o.parent.remove(o);if(o.geometry)o.geometry.dispose()}catch(e){}}); PLAZA.hiddenOld += hidden;
+  killOld.forEach(function(o){try{if(o.parent)o.parent.remove(o);/*3.7.8 不dispose共享几何,防共用网格消失闪烁*/}catch(e){}}); PLAZA.hiddenOld += hidden;
   return hidden;
 }
 function loadPlaza() {
@@ -23912,7 +23932,7 @@ function loadPlazaBundle(reason) {
   plazaBundleStarted = true;
   /* 串行加载避免大资产同帧解析卡顿 */
   loadPlaza()
-    .then(function () { return loadCherry(); }) /* 3.7.6 混元小男孩已做可选主角,广场静态展示男孩隐藏(loadBoy不再调用),避免两个一模一样;樱花广场保留 */
+    .then(function () { return loadCherry(); }) /* 3.7.8 混元小男孩已做可选主角,广场静态展示男孩隐藏(loadBoy不再调用),避免两个一模一样;樱花广场保留 */
     .catch(function () {});
 }
 
@@ -24250,7 +24270,7 @@ function guideState() {
 }
 function worldState() {
   return {
-    version: '3.7.6-world',
+    version: '3.7.8-world',
     guide: guideState(),
     residential: Object.assign({}, RES.state, { center: RES.center, entrance: RES.entrance, scale: RES.scale }),
     plaza: Object.assign({}, PLAZA.state, { center: PLAZA.center, hiddenOld: PLAZA.hiddenOld }),
@@ -24303,7 +24323,7 @@ boot();
 
 </script>
 <script id="tongqu376-ambient">
-/* 童趣小镇3.7.6 脚步+环境音场景判定：只读现有全局状态，驱动 TONGQU_AUDIO 合成层。
+/* 童趣小镇3.7.8 脚步+环境音场景判定：只读现有全局状态，驱动 TONGQU_AUDIO 合成层。
    场景: park公园鸟叫 zoo动物园 street街道车辆 market市场叫卖 school学校 beach海边
          farm农场 amusement游乐园 sports体育场 night夜晚 indoor室内 town通用底噪 */
 (function(){'use strict';
@@ -24409,7 +24429,7 @@ boot();
 })();
 </script>
 <script id="tongqu376-optimize">
-/* 童趣小镇3.7.6 十轮自我优化: 旧几何物理移除 + 逐店摆对应物品 + 现实场景逻辑 + 出生站位避树
+/* 童趣小镇3.7.8 十轮自我优化: 旧几何物理移除 + 逐店摆对应物品 + 现实场景逻辑 + 出生站位避树
    摆货用814精细物品GLB按需加载; 室内旧球/圆锥/圆环装饰移除(保留白板/主持人/精细室内GLB/学习物品)。 */
 (function(){'use strict';
 var state={removedTown:0,removedRoom:0,goodsRoom:'',goods:[],goodsFailed:[],spawnFixed:false,checks:0};
@@ -24417,12 +24437,12 @@ window.TONGQU_OPT376={state:function(){return JSON.parse(JSON.stringify(state))}
 /* ---------- 逐店/逐场所对应物品(现实逻辑) ---------- */
 var GOODS={
  flowershop:['rose','flower','flower_pot','plant','vase','watering_can'],
- bakery2:['bread','bun','cake','cookie','donut','bread'],
+ bakery2:['bread','bun','cake','cookie','donut','sandwich'],
  cake:['cake','bread','cookie','donut','candy','chocolate'],
  cakeshop:['cake','donut','cookie','bread','candy','chocolate'],
- clothesstore:['dress','shirt','t_shirt','skirt','hat','shoes'],
- shoestore:['shoes','sneakers','boots','socks','roller_skates','shoes'],
- glassesstore:['glasses','sunglasses','glasses','sunglasses','watch','hat'],
+ clothesstore:['dress','shirt','t_shirt','skirt','coat','pants'],
+ shoestore:['shoes','sneakers','boots','socks','roller_skates','bag'],
+ glassesstore:['glasses','sunglasses','cap','mirror','watch','hat'],
  toystore:['toy','toy_car','toy_train','ball','teddy_bear','robot_toy'],
  stationeryshop:['pencil','pen','workbook','eraser','ruler','schoolbag'],
  schoolsupplies:['pencil','schoolbag','book','eraser','crayon','ruler'],
@@ -24434,7 +24454,7 @@ var GOODS={
  middleschool:['blackboard','desk','chair','book','globe','microscope'],
  classroom:['blackboard','desk','chair','book','pencil','globe'],
  kindergarten:['blocks','ball','toy','book','chair','crayon'],
- library:['book','bookshelf','dictionary','book','lamp','chair'],
+ library:['book','bookshelf','dictionary','newspaper','lamp','chair'],
  shop:['apple','milk_carton','egg','bread','vegetable','shopping_basket'],
  market:['vegetable','fruit','apple','carrot','tomato','egg_basket'],
  town_shop:['apple','bread','milk_carton','egg','snack_bag','juice_box'],
@@ -24443,7 +24463,7 @@ var GOODS={
  restaurant:['plate','fork','spoon','cup','noodles','rice_bowl'],
  fastfood:['burger','fries','hot_dog','soda_can','pizza','sandwich'],
  milktea:['cup','juice','milk','juice_box','cake','cookie'],
- icecream:['ice_cream','ice_cream','cake','candy','donut','cookie'],
+ icecream:['ice_cream','milk','cake','candy','donut','juice'],
  barber:['comb','hair_dryer','mirror','chair','shampoo','brush'],
  petshop:['dog','cat','teddy_bear','fish','ball','basket'],
  park:['flower','plant','tree','ball','basket','kite'],
@@ -24452,7 +24472,6 @@ var GOODS={
  postoffice:['envelope','package','stamp','postcard','mail','box'],
  govhall:['desk','chair','computer','certificate','book','clock'],
  town_government:['desk','chair','computer','certificate','book','clock'],
- startup_center:['desk','chair','computer','certificate','book','clock'],
  startup_shop:['shopping_basket','price_tag','box','bag','certificate','calculator'],
  hotel:['bed','lamp','sofa','table','key','bag'],
  laundry:['washing_machine','soap','shirt','dress','basket','towel'],
@@ -24475,9 +24494,9 @@ var GOODS={
  festival:['lantern','balloon','gift_box','candy','sign','drum'],
  birthday:['cake','balloon','gift_box','candle','candy','party'],
  sports:['ball','badminton_racket','tennis_racket','jump_rope','sneakers','trophy'],
- playground:['slide','swing','ball','swing','kite','balloon'],
+ playground:['slide','swing','ball','jump_rope','kite','balloon'],
  swimming:['swim_ring','goggles','towel','vest','ball','life_jacket'],
- swimming_hall:['swim_ring','goggles','towel','vest','ball','life_jacket'],
+ swimming_hall:['swim_ring','beach','towel','vest','ball','life_jacket'],
  trainstation:['train','ticket','clock','chair','bag','sign'],
  busstop:['bus','sign','chair','clock','bag','ticket'],
  airport:['sign','ticket','bag','passport','clock','chair'],
@@ -24492,7 +24511,7 @@ var GOODS={
  campus_clinic:['stethoscope','bandage','medicine','bed','first_aid_kit','thermometer'],
  campus_dorm:['bed','desk','chair','lamp','bookshelf','schoolbag'],
  campus_lab:['microscope','computer','magnifying_glass','globe','book','desk'],
- campus_library:['book','bookshelf','dictionary','lamp','chair','book'],
+ campus_library:['book','bookshelf','dictionary','lamp','chair','newspaper'],
  campus_gym:['ball','badminton_racket','dumbbell','jump_rope','sneakers','trophy'],
  campus_office:['desk','chair','computer','book','clock','phone'],
  campus_teaching:['blackboard','desk','chair','book','globe','pencil'],
@@ -24522,7 +24541,7 @@ function goodsFor(id){
 }
 /* ---------- 旧几何物理移除(不是隐藏) ---------- */
 function keepName(o){var p=o;while(p){var n=p.name||'';
- if(/tqPlaza375|tqWhiteboard|interior31_|item31_|tqGoods376|tongquMeshy|tqFriend|tqVehicle|tqGuide|tqResidential|cherry|hunyuan|npc|animal|pet|hero|friend|amusement|vehicle|ball|toy/i.test(n))return true;
+ if(/tqPlaza375|tqWhiteboard|interior31_|item31_|tqGoods376|tqGoods377|tongquMeshy|tqFriend|tqVehicle|tqGuide|tqResidential|cherry|hunyuan|npc|animal|pet|hero|friend|amusement|vehicle|ball|toy|tqShop36|tqLandmark36|tqLifeNpc|tqNpc36|tqMarket377|startup|traffic|fountain|bench|playground|swing|slide|trampoline|sign|label/i.test(n))return true;
  p=p.parent}return false}
 function removeOld(root,indoor){
  if(!root)return 0;var kill=[];
@@ -24540,7 +24559,7 @@ function removeOld(root,indoor){
   kill.push(o);
  })}catch(e){}
  kill.forEach(function(o){try{if(o.parent)o.parent.remove(o);
-  if(o.geometry)o.geometry.dispose()}catch(e){}});
+  /*3.7.8 不dispose共享几何,防共用网格消失闪烁*/}catch(e){}});
  return kill.length;
 }
 var townDone=false;
@@ -24551,7 +24570,7 @@ function sweepTown(){
   /* 出生站位: 广场南缘开阔处,避樱花树(r~8.6四角)与喷泉,不进树不穿模 */
   if(!state.spawnFixed&&typeof hero!=='undefined'&&hero){
    var d=Math.hypot(hero.position.x,hero.position.z-44);
-   if(d<3){hero.position.set(0,0,44);hero.rotation.y=0;
+   if(d<3){hero.position.set(2.2,0,44);hero.rotation.y=0; /*3.7.8 出生横移避广场路灯杆挡主角*/
     try{heroAngle=0}catch(e){}
     try{if(typeof heroShadow!=='undefined')heroShadow.position.set(0,.025,44)}catch(e){}}
    state.spawnFixed=true;
@@ -24604,4 +24623,441 @@ setTimeout(function(){try{var e=document.getElementById('startTip');if(e)e.style
 })();
 </script>
 
-</body></html>
+<script src="tongqu377-npc.js"></script>
+<script src="tongqu377-market.js"></script>
+<script src="tongqu377-fix.js"></script>
+<script id="tongqu377-map-instant">
+/* ============================================================
+   童趣小镇 3.7.8 子任务C：地图到达只保留「瞬间到达」
+   注入方式：作为最后一个 <script> 追加到 english/hanzi/japanese
+   页面末尾（3.7.6 全部补丁之后、</body> 之前）。不改原文件。
+
+   用户要求：地图上的到达方式只保留瞬间到达。
+   3.7.6 现状（已核查三科，结构一致）：
+   - 地图里有到达二选一 #travelChoice：
+     「🚶 自己走过去」(travelMode='walk') /
+     「✨ 快速到门口」(travelMode='door')。
+   - 3.7.5/3.7.6 世界补丁每帧强制 save.travelMode='walk' 并
+     清 moveTarget 转绿色虚线引导，所以实际上地图点地点
+     = 绿线自己走，「快速到门口」选了也基本不生效。
+   - 地图点「点我去作客」还被 glue 补丁 capture 拦截，
+     只写引导标签、不去任何地方。
+   - 音乐厅/画馆地图入口远距离时设 moveTarget 等走到
+     （最长等 9 秒），自动走已被取消，等于干等。
+   - 特殊入口/活动/创业「导航到我的小店」本来就是瞬间
+     传送；工作地图按钮走 navigateToBuilding(viaMap)，
+     travelMode='walk' 时是自动走/绿线。
+
+   本补丁：
+   1) 删除到达二选一（#travelChoice/#travelWalk/#travelDoor），
+      地图里只留一句静态说明「✨ 点地点，瞬间到达」，
+      没有任何到达方式选项。
+   2) 地图内点地点一律瞬间到达：
+      - 关卡/场景大全/安全/基础房子按钮：瞬间到门口，
+        未锁定随即开门进屋（沿用原 door 到达+进门动画），
+        已锁定瞬间到门口看灰色建筑、不进屋（保留锁关规则）。
+      - 音乐厅/画馆：瞬间到门口并打开。
+      - 工作地图按钮、特殊入口、活动、创业、游乐场等
+        原有瞬间入口：保持瞬间（工作按钮临时切 door 让
+        原 navigateToBuilding 同步传送，保留 pendingJobId）。
+      - 室内时点地图地点：先瞬间切回小镇再瞬间到达，
+        不再走「走出门→绿线自己走」的长流程。
+      - 到达后清 moveTarget 与地图相关的绿色引导目标，
+        不给地图目的地画绿线。
+   3) 改掉地图内矛盾文案：跟着绿色虚线自己走过去 /
+      点我去作客 / 点我去建筑门口 / 导航到我的小店 /
+      直接去下一关 / 特殊入口（点一下直接去）等。
+   4) 不动地图外的玩法：摇杆/WASD 自己走、任务绿色虚线
+      引导、点 3D 建筑绿线引导、点地面等全部保留。
+      实现上 travelMode 只在地图点击的同步瞬间临时设为
+      'door'，点击处理完立刻恢复 'walk'，所以地图外
+      行为与 3.7.6 完全一致。
+   探针：window.TONGQU_MAP377.state()
+   ============================================================ */
+(function () {
+'use strict';
+if (window.__TQ377_MAP__) return;
+window.__TQ377_MAP__ = true;
+
+function safe(fn, dft) { try { return fn(); } catch (e) { return dft; } }
+var stats = { arrivals: 0, lockedArrivals: 0, lastTarget: '', lastAt: 0, cleaned: 0 };
+
+/* ---------- 全局状态读写（全部防御式） ---------- */
+function curMode() { return safe(function () { return mode; }, 'town'); }
+function heroPos() { return safe(function () { return hero.position; }, null); }
+function setTravel(m) {
+  safe(function () { if (typeof save !== 'undefined' && save) save.travelMode = m; });
+}
+function getTravel() {
+  return safe(function () { return (typeof save !== 'undefined' && save) ? save.travelMode : ''; }, '');
+}
+function clearAutoAndGuide() {
+  safe(function () { moveTarget = null; });
+  /* 只清地图到达留下的引导：到达后不应再画绿线去已到地点。
+     任务引导之后会由任务系统重新 setTarget，不受影响。 */
+  safe(function () {
+    if (window.TONGQU_GUIDE375 && TONGQU_GUIDE375.clear) TONGQU_GUIDE375.clear();
+  });
+  safe(function () {
+    var lab = document.getElementById('tqGuideLabel36');
+    if (lab) { lab.textContent = ''; lab.style.display = 'none'; }
+  });
+}
+function toast377(t) { safe(function () { if (typeof toast === 'function') toast(t); }); }
+function objective377(t) { safe(function () { if (typeof objective === 'function') objective(t); }); }
+
+/* 室内点地图：瞬间切回小镇（仿原 mega/safety 的瞬间 exitHouse）。
+   注意：若正处在进/出门动画 seq 中途，seq 是闭包变量清不掉；
+   地图通常在室内学习/小镇时打开，此时 seq 为空，安全。 */
+function instantBackToTown() {
+  if (curMode() !== 'indoor') return false;
+  safe(function () {
+    mode = 'town'; current = null;
+    if (typeof room !== 'undefined' && room) room.visible = false;
+    if (typeof town !== 'undefined' && town) town.visible = true;
+  });
+  safe(function () {
+    var p = document.getElementById('panel');
+    if (p) p.classList.add('hidden');
+    if (typeof layoutScene === 'function') layoutScene();
+  });
+  return true;
+}
+
+/* ---------- 地图 DOM 清理：删到达选项 + 改矛盾文案 ---------- */
+var TEXT_FIXES = [
+  [/想先去谁家都可以！点一栋房子，跟着绿色虚线自己走过去。/g,
+   '想先去谁家都可以！点一个地点，瞬间到达。'],
+  [/点一个直接去作客/g, '点一个瞬间到达去作客'],
+  [/点我去作客/g, '点我瞬间到达'],
+  [/点我去建筑门口/g, '点我瞬间到达门口'],
+  [/点我去学习/g, '点我瞬间到达'],
+  [/特殊入口（点一下直接去）/g, '特殊入口（点一下瞬间到达）'],
+  [/导航到我的小店/g, '瞬间到达我的小店'],
+  [/直接去下一关/g, '瞬间到达下一关'],
+  [/点场景名字后：/g, ''],
+  [/自己走过去/g, '瞬间到达'],
+  [/快速到门口/g, '瞬间到达']
+];
+function fixTextNodes(root) {
+  if (!root) return;
+  var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  var nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(function (n) {
+    var v = n.nodeValue, nv = v;
+    TEXT_FIXES.forEach(function (pair) { nv = nv.replace(pair[0], pair[1]); });
+    if (nv !== v) n.nodeValue = nv;
+  });
+}
+var cleaning = false;
+function cleanMapDom() {
+  var box = document.getElementById('mapBox');
+  if (!box || cleaning) return;
+  cleaning = true;
+  try {
+    /* 1) 删到达二选一，换成静态说明（不是选项、不可点选方式） */
+    var tc = document.getElementById('travelChoice');
+    if (tc) tc.remove();
+    ['travelWalk', 'travelDoor'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.remove();
+    });
+    var note = document.getElementById('tqMapInstantNote377');
+    if (!note) {
+      note = document.createElement('div');
+      note.id = 'tqMapInstantNote377';
+      note.style.cssText = 'margin:10px auto 4px;font-weight:1000;color:#2b8a3e;' +
+        'background:#ebfbee;border:3px solid #b2f2bb;border-radius:999px;' +
+        'padding:8px 16px;display:inline-block;font-size:17px';
+      note.textContent = '✨ 点地点，瞬间到达';
+      var p0 = box.querySelector('p');
+      if (p0 && p0.nextSibling) box.insertBefore(note, p0.nextSibling);
+      else box.insertBefore(note, box.firstChild);
+    }
+    /* 2) 矛盾文案（只改地图盒子内，不动地图外绿线/摇杆文案） */
+    if (/自己走过去|快速到门口|点我去|导航到我的小店|直接去下一关|点一下直接去|点一个直接去/.test(box.textContent)) {
+      fixTextNodes(box);
+    }
+    /* 2.5) 音乐厅/画馆入口保活：原逻辑把按钮加进 #houseGrid，
+       但关卡地图会隐藏 houseGrid 且每次 showMap 清空它，
+       入口实际看不见/消失。这里在地图里补一行可见入口，
+       点后瞬间到达（见 instantToHall），并清掉隐藏的重复按钮。 */
+    safe(function () {
+      var defs = (window.TONGQU_LEARN35 && TONGQU_LEARN35.buildings) || [];
+      if (!defs.length) return;
+      var row = document.getElementById('tqHallRow377');
+      if (!row) {
+        row = document.createElement('div');
+        row.id = 'tqHallRow377';
+        row.style.cssText = 'display:flex;gap:11px;justify-content:center;margin:10px 0 2px;flex-wrap:wrap';
+        var noteEl = document.getElementById('tqMapInstantNote377');
+        if (noteEl && noteEl.nextSibling) box.insertBefore(row, noteEl.nextSibling);
+        else box.insertBefore(row, box.firstChild);
+      }
+      defs.forEach(function (def) {
+        if (row.querySelector('[data-building35="' + def.id + '"]')) return;
+        var b = document.createElement('button');
+        b.className = 'houseBtn';
+        b.dataset.building35 = def.id;
+        b.style.minWidth = '150px';
+        /* 名字避开 HOUSE_ID 里的关卡名「音乐厅」(concert)，
+           否则关卡地图会把本按钮当关卡按钮搬走并改 onclick */
+        var label = def.id === 'music' ? '音乐厅·演奏厅' : '画馆·展览厅';
+        b.innerHTML = '<div class="emo">' + (def.id === 'music' ? '🎵' : '🎨') +
+          '</div><b>' + label + '</b><span>' +
+          def.sub + '<br>点我瞬间到达门口</span>';
+        row.appendChild(b);
+      });
+      box.querySelectorAll('[data-building35]').forEach(function (b) {
+        if (!row.contains(b)) b.remove();
+      });
+    });
+    /* 3) 副标题补一句瞬间到达（关卡地图副标题会被原逻辑重写） */
+    var p = box.querySelector('p');
+    if (p && p.textContent.indexOf('瞬间到达') < 0) {
+      p.innerHTML += '<br>✨ 点地点，瞬间就到啦。';
+    }
+    stats.cleaned++;
+  } catch (e) { /* 静默，不破坏地图 */ }
+  cleaning = false;
+}
+
+/* showMap 链很长（关卡/分区/工作/创业等逐层包装），且工作/创业
+   包装是 setTimeout 后装的。等它们装完再包最外层，清理在
+   全部原逻辑跑完后执行；再加 MutationObserver 兜底
+   （音乐厅/活动/100玩法等按钮是 setInterval 往地图里加的）。 */
+function wrapShowMap() {
+  var prev = safe(function () { return showMap; }, null);
+  if (typeof prev !== 'function' || prev.__tq377) return;
+  var wrapped = function () {
+    var r = prev.apply(this, arguments);
+    cleanMapDom();
+    /* 原逻辑可能在下一帧再补按钮，再清一次 */
+    setTimeout(cleanMapDom, 60);
+    return r;
+  };
+  wrapped.__tq377 = true;
+  safe(function () { showMap = wrapped; });
+}
+setTimeout(wrapShowMap, 450);
+setTimeout(wrapShowMap, 1500);
+safe(function () {
+  var box = document.getElementById('mapBox');
+  if (box && window.MutationObserver) {
+    var mo = new MutationObserver(function () {
+      if (cleaning) return;
+      var map = document.getElementById('map');
+      if (map && !map.classList.contains('hidden')) cleanMapDom();
+    });
+    mo.observe(box, { childList: true, subtree: true });
+  }
+});
+/* 兜底：地图开着时周期清理（防任何后装包装绕过） */
+setInterval(function () {
+  var map = document.getElementById('map');
+  if (map && !map.classList.contains('hidden')) cleanMapDom();
+}, 800);
+
+/* ---------- 地图地点瞬间到达 ---------- */
+function findHouseObj(btn) {
+  var b = btn.querySelector('b');
+  var name = b ? b.textContent.trim() : '';
+  if (!name) return null;
+  var objs = safe(function () { return houseObjs; }, null);
+  if (!objs || !objs.length) return null;
+  var hid = safe(function () {
+    return (window.__EPG_LEVELS__ && __EPG_LEVELS__.houseId) || {};
+  }, {});
+  var id = hid[name];
+  var i, o;
+  if (id) {
+    for (i = 0; i < objs.length; i++) {
+      if (objs[i].data && objs[i].data.id === id) return objs[i];
+    }
+  }
+  for (i = 0; i < objs.length; i++) {
+    o = objs[i];
+    if (o.data && o.data.house === name) return o;
+  }
+  return null;
+}
+function isLocked(btn, obj) {
+  if (btn.classList && btn.classList.contains('locked')) return true;
+  return safe(function () {
+    return !!(window.__EPG_LEVELS__ && __EPG_LEVELS__.isUnlocked &&
+              obj && obj.data && !__EPG_LEVELS__.isUnlocked(obj.data.id));
+  }, false);
+}
+function closeMap() {
+  var map = document.getElementById('map');
+  if (map) map.classList.add('hidden');
+}
+/* 瞬间到建筑门口：临时 travelMode='door' 同步调用原
+   goToBuilding（它会把主角放到门口并 arriveAtDoor，
+   未锁定接着开门走进去），调用完立刻恢复 'walk'，
+   地图外点建筑/任务导航仍是绿线自己走。 */
+function instantToBuilding(obj, enter) {
+  instantBackToTown();
+  closeMap();
+  clearAutoAndGuide();
+  var bt = window.__BIG_TOWN__;
+  setTravel('door');
+  try {
+    if (bt && bt.goToBuilding) {
+      bt.goToBuilding(obj.data, { enter: !!enter, viaMap: true, walkAnyway: true });
+    } else if (obj.doorWorld) {
+      safe(function () {
+        hero.position.set(obj.doorWorld.x, 0, obj.doorWorld.z + 1.35);
+        heroAngle = Math.PI;
+      });
+    }
+  } finally {
+    setTravel('walk');
+  }
+  clearAutoAndGuide();
+  stats.arrivals++;
+  if (!enter) stats.lockedArrivals++;
+  stats.lastTarget = (obj.data && obj.data.house) || '';
+  stats.lastAt = Date.now();
+}
+function instantToHall(btn) {
+  var id = btn.dataset.building35;
+  var defs = safe(function () {
+    return (window.TONGQU_LEARN35 && TONGQU_LEARN35.buildings) || [];
+  }, []);
+  var def = null;
+  defs.forEach(function (d) { if (d.id === id) def = d; });
+  instantBackToTown();
+  closeMap();
+  clearAutoAndGuide();
+  if (def) {
+    safe(function () {
+      hero.position.set(def.x, 0, def.z + 5.4);
+      heroAngle = Math.PI;
+      var sh = document.getElementById('knock');
+      if (sh) sh.style.display = 'none';
+    });
+  }
+  /* 已站在门口，enterBuilding35 会立刻 open，不再等走过去 */
+  safe(function () {
+    if (window.TONGQU_LEARN35 && TONGQU_LEARN35.enterBuilding) {
+      TONGQU_LEARN35.enterBuilding(id);
+    }
+  });
+  stats.arrivals++;
+  stats.lastTarget = def ? def.name : id;
+  stats.lastAt = Date.now();
+  toast377('✨ 瞬间到达' + (def ? def.name.replace(/^\S+\s*/, '') : '') + '啦！');
+}
+
+/* window capture：赶在 glue 补丁的 document capture
+   （拦截「点我去作客」只写引导标签）之前处理地图点击。 */
+window.addEventListener('click', function (e) {
+  var t = e.target;
+  if (!t || !t.closest) return;
+  var mapBox = document.getElementById('mapBox');
+  if (!mapBox || !mapBox.contains(t)) return;
+  var btn = t.closest('button');
+  if (!btn) return;
+
+  /* 到达选项若残留（清理前被点）：直接吞掉并清理，绝不切换方式 */
+  if (btn.id === 'travelWalk' || btn.id === 'travelDoor' ||
+      btn.closest('#travelChoice')) {
+    e.preventDefault(); e.stopPropagation();
+    cleanMapDom();
+    return;
+  }
+  /* 非到达类按钮放行：关闭/筛选/搜索分类/模式切换/创业登记等 */
+  if (btn.id === 'closeMap') return;
+
+  /* 音乐厅/画馆 */
+  if (btn.dataset && btn.dataset.building35) {
+    e.preventDefault(); e.stopPropagation();
+    instantToHall(btn);
+    return;
+  }
+  /* 工作地图按钮：临时 door，让原 navigateToBuilding 同步
+     传送到门口（保留 pendingJobId/应聘按钮逻辑），随后恢复 */
+  if (btn.dataset && btn.dataset.mapjob) {
+    instantBackToTown();
+    clearAutoAndGuide();
+    setTravel('door');
+    setTimeout(function () {
+      setTravel('walk');
+      clearAutoAndGuide();
+    }, 0);
+    stats.arrivals++;
+    stats.lastTarget = btn.textContent.trim().slice(0, 40);
+    stats.lastAt = Date.now();
+    return; /* 不拦截，原 handler 同步执行 */
+  }
+  /* 特殊入口/活动/100玩法/游乐场/创业等原已瞬间打开或传送：
+     只做室内瞬间回镇 + 清地图绿线，不改其原逻辑 */
+  if ((btn.dataset && (btn.dataset.portal || btn.dataset.activity35 ||
+                       btn.dataset.play100)) ||
+      btn.id === 'mapBizGo' || btn.id === 'mapBizCenter' ||
+      btn.id === 'mapBizShop' ||
+      btn.closest('#funGrid')) {
+    instantBackToTown();
+    clearAutoAndGuide();
+    setTimeout(clearAutoAndGuide, 350);
+    stats.arrivals++;
+    stats.lastTarget = btn.textContent.trim().slice(0, 40);
+    stats.lastAt = Date.now();
+    return;
+  }
+  /* 关卡/场景大全/安全/基础房子：瞬间到门口 */
+  if (btn.classList && btn.classList.contains('houseBtn')) {
+    var obj = findHouseObj(btn);
+    if (!obj) return; /* 认不出的按钮不拦，交回原逻辑 */
+    e.preventDefault(); e.stopPropagation();
+    var locked = isLocked(btn, obj);
+    instantToBuilding(obj, !locked);
+    if (locked) {
+      toast377('✨ 瞬间到达' + obj.data.house + '门口啦！🔒 还没解锁，完成前一关再来作客。');
+      objective377('🔒 ' + obj.data.house + ' 还没解锁，先完成前一关，或切换自由模式');
+      safe(function () { if (typeof SFX !== 'undefined' && SFX.bad) SFX.bad(); });
+    } else {
+      toast377('✨ 瞬间到达' + obj.data.house + '门口啦，门要打开了！');
+    }
+    return;
+  }
+  /* 其余地图按钮（分区/分类/工作筛选/模式/下一关等）放行；
+     「瞬间到达下一关」会程序化 click 目标 houseBtn，
+     仍会进上面的瞬间到达分支。 */
+}, true);
+
+/* 启动即恢复非地图默认：地图外保持绿线自己走（walk）。
+   旧存档若存了 door，也在这里纠正，地图点击时再临时切。 */
+setTravel('walk');
+cleanMapDom();
+
+window.TONGQU_MAP377 = {
+  version: '3.7.8-map-instant',
+  clean: cleanMapDom,
+  state: function () {
+    var box = document.getElementById('mapBox');
+    return {
+      version: '3.7.8-map-instant',
+      travelMode: getTravel(),
+      hasTravelChoice: !!document.getElementById('travelChoice'),
+      hasTravelWalk: !!document.getElementById('travelWalk'),
+      hasTravelDoor: !!document.getElementById('travelDoor'),
+      hasInstantNote: !!document.getElementById('tqMapInstantNote377'),
+      mapTextHasWalkChoice: box ? /自己走过去|快速到门口|跟着绿色虚线自己走过去|点我去作客|导航到我的小店/.test(box.textContent) : null,
+      arrivals: stats.arrivals,
+      lockedArrivals: stats.lockedArrivals,
+      lastTarget: stats.lastTarget,
+      hero: (function () {
+        var p = heroPos();
+        return p ? { x: +p.x.toFixed(2), z: +p.z.toFixed(2) } : null;
+      })(),
+      mode: curMode()
+    };
+  }
+};
+})();
+
+</script>
+<script src="tongqu378-map-move.js?v=3.7.8"></script></body></html>
