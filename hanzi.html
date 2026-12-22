@@ -86,6 +86,7 @@ body.panel-open #viewTip{right:calc(var(--panel-w) + 24px)}
 <link rel="preload" as="script" href="meshy-model.js" fetchpriority="low">
 <link rel="preload" as="script" href="meshy-boy-model.js" fetchpriority="low">
 <script>/*tongqu379:空闲时注册缓存,不抢首屏*/setTimeout(function(){try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='127.0.0.1'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}},3000);</script>
+<!-- tongqu380 分区域加载: 远景花草/环境摆件延后,人物与近处建筑优先 --><script src="tongqu380-region.js"></script>
 </head><body>
 <div id="tqLoading36" style="position:fixed;inset:0;z-index:99999;background:linear-gradient(180deg,#8fd8ff,#fff0f6);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-family:'PingFang SC','Microsoft YaHei',sans-serif;color:#47256d">
 <div style="font-size:44px">🏡</div>
